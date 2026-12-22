@@ -16,7 +16,7 @@
     "@cybershield/logger": "workspace:*",
     "@cybershield/observability": "workspace:*",
     "@cybershield/queue": "workspace:*",
-    "bullmq": "^5.45.2"
+    "bullmq": "^6.9.0"
   },
   "devDependencies": {
     "@cybershield/eslint-config": "workspace:*",

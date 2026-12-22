@@ -11,7 +11,7 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "bullmq": "^5.45.2",
+    "bullmq": "^6.9.0",
     "ioredis": "^5.5.0"
   },
   "devDependencies": {
