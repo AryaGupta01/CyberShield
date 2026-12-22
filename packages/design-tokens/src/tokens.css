@@ -1,0 +1,95 @@
+/*
+ * CyberShield Provisional Design Tokens (Phase 0)
+ * Direction: Light theme only, flat visual design, no gradients, no glassmorphism, no neon.
+ * NOTE: Approved Figma design tokens will supersede these values upon Figma integration.
+ */
+:root {
+  /* Core Surfaces & Borders */
+  --cs-color-bg: #f8fafc;
+  --cs-color-surface: #ffffff;
+  --cs-color-surface-secondary: #f1f5f9;
+  --cs-color-border: #e2e8f0;
+  --cs-color-border-strong: #cbd5e1;
+
+  /* Brand & Actions */
+  --cs-brand-green: #007a2f;
+  --cs-brand-green-dark: #005a22;
+  --cs-color-primary: #2563eb;
+  --cs-color-primary-hover: #1d4ed8;
+  --cs-color-primary-fg: #ffffff;
+
+  /* Typography Colors */
+  --cs-color-text-primary: #0f172a;
+  --cs-color-text-secondary: #475569;
+  --cs-color-text-muted: #64748b;
+
+  /* Semantic Status Colors */
+  --cs-color-success: #16a34a;
+  --cs-color-green-ink: #166534;
+  --cs-color-success-bg: #f0fdf4;
+  --cs-color-success-border: #bbf7d0;
+  --cs-color-warning: #d97706;
+  --cs-color-warning-bg: #fffbeb;
+  --cs-color-warning-border: #fde68a;
+  --cs-color-error: #dc2626;
+  --cs-color-error-bg: #fef2f2;
+  --cs-color-error-border: #fecaca;
+  --cs-color-info: #2563eb;
+  --cs-color-info-bg: #eff6ff;
+  --cs-color-info-border: #bfdbfe;
+
+  /* Severity Indicators (paired with text/icon labels for WCAG 2.2 AA color independence) */
+  --cs-severity-critical: #991b1b;
+  --cs-severity-critical-bg: #fef2f2;
+  --cs-severity-high: #c2410c;
+  --cs-severity-high-bg: #fff7ed;
+  --cs-severity-medium: #a16207;
+  --cs-severity-medium-bg: #fefce8;
+  --cs-severity-low: #1d4ed8;
+  --cs-severity-low-bg: #eff6ff;
+  --cs-severity-info: #475569;
+  --cs-severity-info-bg: #f1f5f9;
+
+  /* Typography */
+  --cs-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --cs-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing (8px base grid with compact 4px half-step) */
+  --cs-space-1: 0.25rem;
+  --cs-space-2: 0.5rem;
+  --cs-space-3: 0.75rem;
+  --cs-space-4: 1rem;
+  --cs-space-6: 1.5rem;
+  --cs-space-8: 2rem;
+
+  /* Radius */
+  --cs-radius-sm: 4px;
+  --cs-radius-md: 6px;
+  --cs-radius-lg: 8px;
+
+  /* Elevation (Flat — minimal border-like shadows only) */
+  --cs-shadow-none: none;
+  --cs-shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+
+  /* Z-Index */
+  --cs-z-base: 0;
+  --cs-z-sticky: 20;
+  --cs-z-dropdown: 40;
+  --cs-z-modal: 60;
+  --cs-z-toast: 80;
+
+  /* Motion */
+  --cs-motion-fast: 120ms ease;
+  --cs-motion-normal: 180ms ease;
+
+  /* Layout Dimensions (verified from Figma 2:3595, 2:3596, 2:3902) */
+  --cs-sidebar-width: 240px;
+  --cs-sidebar-collapsed-width: 64px;
+  --cs-topbar-height: 64px;
+  --cs-env-footer-height: 42px;
+
+  /* Table Density */
+  --cs-table-row-compact: 36px;
+  --cs-table-row-default: 42px;
+}
+

@@ -1,0 +1,47 @@
+{
+  "name": "cybershield",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CyberShield — Enterprise Security Intelligence Platform (Collect. Detect. Investigate. Protect.)",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:integration": "pnpm --filter @cybershield/api test:integration",
+    "test:e2e": "pnpm --filter @cybershield/web test:e2e",
+    "infra:up": "docker compose up -d",
+    "infra:up:all": "docker compose --profile opensearch --profile storage --profile monitoring up -d",
+    "infra:down": "docker compose down",
+    "infra:ps": "docker compose ps",
+    "db:seed": "pnpm --filter @cybershield/database db:seed",
+    "db:migrate": "pnpm --filter @cybershield/database db:migrate",
+    "clean": "turbo run clean && rimraf node_modules .turbo",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  }
+}
+

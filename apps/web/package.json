@@ -1,0 +1,46 @@
+{
+  "name": "@cybershield/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test:e2e": "playwright test",
+    "clean": "rimraf .next out"
+  },
+  "dependencies": {
+    "@cybershield/api-client": "workspace:*",
+    "@cybershield/design-tokens": "workspace:*",
+    "@cybershield/permissions": "workspace:*",
+    "@cybershield/ui": "workspace:*",
+    "@cybershield/validation": "workspace:*",
+    "@tanstack/react-query": "^5.67.2",
+    "@tanstack/react-table": "^8.21.2",
+    "lucide-react": "^0.479.0",
+    "next": "^15.2.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "recharts": "^2.15.1",
+    "socket.io-client": "^4.8.4",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@cybershield/eslint-config": "workspace:*",
+    "@cybershield/typescript-config": "workspace:*",
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.13.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.22.0",
+    "postcss": "^8.5.3",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2"
+  }
+}

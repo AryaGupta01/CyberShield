@@ -1,0 +1,13 @@
+@import '@cybershield/design-tokens/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: var(--cs-color-bg);
+  color: var(--cs-color-text-primary);
+  font-family: var(--cs-font-sans);
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="CyberShield logo">
+  <title>CyberShield</title>
+  <!-- Outer shield -->
+  <path
+    d="M64 12L104 28V59C104 84.5 87.2 104.8 64 116C40.8 104.8 24 84.5 24 59V28L64 12Z"
+    fill="#007A2F"
+  />
+  <!-- White inner shield frame -->
+  <path
+    d="M64 21L95 33.5V58.5C95 79.2 81.8 95.8 64 105.6C46.2 95.8 33 79.2 33 58.5V33.5L64 21Z"
+    fill="#FFFFFF"
+  />
+  <!-- Inner solid shield -->
+  <path
+    d="M64 26.5L89.5 36.8V58C89.5 75.8 78.6 90.2 64 99C49.4 90.2 38.5 75.8 38.5 58V36.8L64 26.5Z"
+    fill="#007A2F"
+  />
+  <!-- Padlock shackle -->
+  <path
+    d="M54 57V49.5C54 43.98 58.48 39.5 64 39.5C69.52 39.5 74 43.98 74 49.5V57"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+  <!-- Padlock body -->
+  <rect x="48" y="55" width="32" height="24" rx="5" fill="#FFFFFF" />
+  <!-- Keyhole -->
+  <circle cx="64" cy="64.5" r="3.4" fill="#007A2F" />
+  <path d="M62 66.5H66L66.8 73.5H61.2L62 66.5Z" fill="#007A2F" />
+  <!-- Dynamic orbit ring wrapping front of shield -->
+  <path
+    d="M107 44C116 49 112 63 91 77C68 92 37 101 20 96C9 93 8 83 18 73"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M107 44C116 49 112 63 91 77C68 92 37 101 20 96C9 93 8 83 18 73"
+    fill="none"
+    stroke="#007A2F"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+</svg>
