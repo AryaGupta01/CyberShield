@@ -1,0 +1,5 @@
+{
+  "extends": "@cybershield/typescript-config/library.json",
+  "include": ["src/**/*"]
+}
+

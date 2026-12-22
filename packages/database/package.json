@@ -1,0 +1,33 @@
+{
+  "name": "@cybershield/database",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src",
+    "db:seed": "tsx src/scripts/seed.ts",
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@cybershield/config": "workspace:*",
+    "@cybershield/logger": "workspace:*",
+    "@cybershield/permissions": "workspace:*",
+    "@cybershield/security": "workspace:*",
+    "@cybershield/types": "workspace:*",
+    "mongoose": "^8.12.1"
+  },
+  "devDependencies": {
+    "@cybershield/eslint-config": "workspace:*",
+    "@cybershield/typescript-config": "workspace:*",
+    "@types/node": "^22.13.9",
+    "eslint": "^9.22.0",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
+
