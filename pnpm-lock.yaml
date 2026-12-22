@@ -112,8 +112,8 @@ importers:
         specifier: ^9.0.9
         version: 9.0.10
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/nodemailer':
         specifier: ^6.4.17
         version: 6.4.24
@@ -140,7 +140,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^3.0.8
-        version: 3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
 
   apps/web:
     dependencies:
@@ -170,7 +170,7 @@ importers:
         version: 0.479.0(react@19.3.1)
       next:
         specifier: ^15.2.3
-        version: 15.5.31(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 15.5.31(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -203,8 +203,8 @@ importers:
         specifier: ^1.51.1
         version: 1.66.1
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/react':
         specifier: ^19.0.10
         version: 19.3.4
@@ -258,8 +258,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -301,8 +301,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -314,7 +314,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^3.0.8
-        version: 3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
 
   packages/database:
     dependencies:
@@ -344,8 +344,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -396,8 +396,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -421,8 +421,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -452,7 +452,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^3.0.8
-        version: 3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
 
   packages/queue:
     dependencies:
@@ -470,8 +470,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -495,8 +495,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -508,7 +508,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^3.0.8
-        version: 3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
 
   packages/testing:
     devDependencies:
@@ -519,8 +519,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       eslint:
         specifier: ^9.22.0
         version: 9.39.5(jiti@1.21.7)(supports-color@7.2.0)
@@ -608,7 +608,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^3.0.8
-        version: 3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
 
 packages:
 
@@ -1420,8 +1420,8 @@ packages:
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
-  '@types/node@22.20.8':
-    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/nodemailer@6.4.24':
     resolution: {integrity: sha512-Ww4u0rT9wQNXh4JiQaIwx3QWdcOFXzOjQA2zc+jtFYNmQiT4mIUqcDin51bDFdkzKubFnQCZNK7FIHlPKQ/q9w==}
@@ -3221,8 +3221,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   unpipe@1.0.0:
     resolution: {integrity: sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==}
@@ -3875,7 +3875,7 @@ snapshots:
   '@types/body-parser@2.2.0':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3884,7 +3884,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/cookie-parser@1.4.10(@types/express@5.0.6)':
     dependencies:
@@ -3894,7 +3894,7 @@ snapshots:
 
   '@types/cors@2.8.19':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/d3-array@3.2.2': {}
 
@@ -3926,7 +3926,7 @@ snapshots:
 
   '@types/express-serve-static-core@5.1.5':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -3944,19 +3944,19 @@ snapshots:
   '@types/jsonwebtoken@9.0.10':
     dependencies:
       '@types/ms': 2.1.0
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/methods@1.1.4': {}
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@22.20.8':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/nodemailer@6.4.24':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/qs@6.15.1': {}
 
@@ -3972,18 +3972,18 @@ snapshots:
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/superagent@8.1.11':
     dependencies:
       '@types/cookiejar': 2.1.5
       '@types/methods': 1.1.4
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       form-data: 4.0.7
 
   '@types/supertest@6.0.3':
@@ -4004,7 +4004,7 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
@@ -4113,13 +4113,13 @@ snapshots:
       chai: 5.3.3
       tinyrainbow: 2.0.0
 
-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1))':
+  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 3.2.7
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
 
   '@vitest/pretty-format@3.2.7':
     dependencies:
@@ -4516,7 +4516,7 @@ snapshots:
   engine.io@6.6.13(supports-color@7.2.0):
     dependencies:
       '@types/cors': 2.8.19
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       '@types/ws': 8.18.2
       accepts: 1.3.9
       cookie: 0.7.2
@@ -5161,7 +5161,7 @@ snapshots:
 
   negotiator@0.6.5: {}
 
-  next@15.5.31(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@15.5.31(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 15.5.31
       '@swc/helpers': 0.5.15
@@ -5181,7 +5181,7 @@ snapshots:
       '@next/swc-win32-x64-msvc': 15.5.31
       '@opentelemetry/api': 1.10.0
       '@playwright/test': 1.66.1
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@babel/core'
       - '@types/node'
@@ -5565,7 +5565,7 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  sharp@0.35.6(@types/node@22.20.8):
+  sharp@0.35.6(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -5596,7 +5596,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
     optional: true
 
   shebang-command@2.0.0:
@@ -5903,7 +5903,7 @@ snapshots:
 
   typescript@5.9.3: {}
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
   unpipe@1.0.0: {}
 
@@ -5940,13 +5940,13 @@ snapshots:
       d3-time: 3.1.1
       d3-timer: 3.0.2
 
-  vite-node@3.2.4(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1):
+  vite-node@3.2.4(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       cac: 6.7.14
       debug: 4.4.3(supports-color@7.2.0)
       es-module-lexer: 1.7.0
       pathe: 2.0.3
-      vite: 7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
       - jiti
@@ -5961,7 +5961,7 @@ snapshots:
       - tsx
       - yaml
 
-  vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1):
+  vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -5970,17 +5970,17 @@ snapshots:
       rollup: 4.71.1
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       jiti: 1.21.7
       tsx: 4.23.16
       yaml: 2.9.1
 
-  vitest@3.2.7(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1):
+  vitest@3.2.7(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/expect': 3.2.7
-      '@vitest/mocker': 3.2.7(vite@7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1))
+      '@vitest/mocker': 3.2.7(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1))
       '@vitest/pretty-format': 3.2.7
       '@vitest/runner': 3.2.7
       '@vitest/snapshot': 3.2.7
@@ -5998,11 +5998,11 @@ snapshots:
       tinyglobby: 0.2.17
       tinypool: 1.1.1
       tinyrainbow: 2.0.0
-      vite: 7.3.8(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
-      vite-node: 3.2.4(@types/node@22.20.8)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(tsx@4.23.16)(yaml@2.9.1)
+      vite-node: 3.2.4(@types/node@26.6.12)(jiti@1.21.7)(supports-color@7.2.0)(tsx@4.23.16)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
     transitivePeerDependencies:
       - jiti
       - less
