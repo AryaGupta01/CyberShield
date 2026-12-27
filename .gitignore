@@ -8,6 +8,10 @@ dist/
 out/
 build/
 coverage/
+!apps/*/src/**/coverage/
+!apps/*/src/**/coverage/**
+!packages/*/src/**/coverage/
+!packages/*/src/**/coverage/**
 *.tsbuildinfo
 
 # Turborepo
