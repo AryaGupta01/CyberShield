@@ -59,6 +59,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Build API dependencies
+        run: pnpm --filter @cybershield/api... build
       - name: Run integration tests
         env:
           NODE_ENV: test
