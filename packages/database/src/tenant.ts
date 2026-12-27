@@ -7,7 +7,9 @@ import { Types } from 'mongoose';
  */
 export function requireTenantObjectId(organizationId: string | undefined | null): Types.ObjectId {
   if (!organizationId || !Types.ObjectId.isValid(organizationId)) {
-    throw new Error('TENANT_CONTEXT_REQUIRED: A valid organizationId is mandatory for tenant-scoped queries');
+    throw new Error(
+      'TENANT_CONTEXT_REQUIRED: A valid organizationId is mandatory for tenant-scoped queries',
+    );
   }
   return new Types.ObjectId(organizationId);
 }
@@ -22,4 +24,3 @@ export function withTenantFilter<T extends Record<string, unknown>>(
     organizationId: orgObjectId,
   };
 }
-

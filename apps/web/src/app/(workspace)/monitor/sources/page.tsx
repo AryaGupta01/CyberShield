@@ -85,7 +85,10 @@ export default function DataSourcesPage() {
         title="Sign in required"
         description="Sign in to manage telemetry sources and ingestion keys."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -96,14 +99,27 @@ export default function DataSourcesPage() {
   const columns: DataTableColumn<SourceRow>[] = [
     { key: 'name', header: 'Source Name', className: 'font-medium', render: (r) => r.name },
     { key: 'type', header: 'Type', render: (r) => <Badge>{r.type}</Badge> },
-    { key: 'keyPrefix', header: 'Key Prefix', className: 'font-mono text-xs text-[#475569]', render: (r) => `${r.keyPrefix}…` },
+    {
+      key: 'keyPrefix',
+      header: 'Key Prefix',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => `${r.keyPrefix}…`,
+    },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
-    { key: 'events', header: 'Events', className: 'font-mono text-xs', render: (r) => r.eventsIngestedCount },
+    {
+      key: 'events',
+      header: 'Events',
+      className: 'font-mono text-xs',
+      render: (r) => r.eventsIngestedCount,
+    },
     {
       key: 'heartbeat',
       header: 'Last Heartbeat',
       className: 'font-mono text-xs text-[#64748B]',
-      render: (r) => (r.lastHeartbeatAt ? new Date(r.lastHeartbeatAt).toISOString().slice(0, 19).replace('T', ' ') : 'Never'),
+      render: (r) =>
+        r.lastHeartbeatAt
+          ? new Date(r.lastHeartbeatAt).toISOString().slice(0, 19).replace('T', ' ')
+          : 'Never',
     },
     {
       key: 'actions',
@@ -157,7 +173,9 @@ export default function DataSourcesPage() {
         description="A one-time API key will be generated; only its SHA-256 hash is stored."
         footer={
           <>
-            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>Cancel</Button>
+            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>
+              Cancel
+            </Button>
             <Button
               variant="primary"
               size="sm"
@@ -172,7 +190,12 @@ export default function DataSourcesPage() {
       >
         <div className="flex flex-col gap-4">
           <FormField label="Source Name" htmlFor="ds-name" required>
-            <Input id="ds-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="prod-nginx-edge" />
+            <Input
+              id="ds-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="prod-nginx-edge"
+            />
           </FormField>
           <FormField label="Source Type" htmlFor="ds-type">
             <Select id="ds-type" value={type} onChange={(e) => setType(e.target.value)}>
@@ -185,7 +208,11 @@ export default function DataSourcesPage() {
             </Select>
           </FormField>
           <FormField label="Description" htmlFor="ds-desc">
-            <Input id="ds-desc" value={description} onChange={(e) => setDescription(e.target.value)} />
+            <Input
+              id="ds-desc"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
           </FormField>
         </div>
       </Dialog>
@@ -195,7 +222,11 @@ export default function DataSourcesPage() {
         onClose={() => setOneTimeKey(null)}
         title="One-Time Source API Key"
         description="Copy and store this credential securely. It will not be shown again."
-        footer={<Button variant="primary" size="sm" onClick={() => setOneTimeKey(null)}>Done</Button>}
+        footer={
+          <Button variant="primary" size="sm" onClick={() => setOneTimeKey(null)}>
+            Done
+          </Button>
+        }
       >
         <code className="block break-all rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs text-[#0F172A]">
           {oneTimeKey}

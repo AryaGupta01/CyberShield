@@ -102,4 +102,3 @@ export function attachSocketGateway(
 
   return io;
 }
-

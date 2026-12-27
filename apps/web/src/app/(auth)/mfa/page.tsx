@@ -35,8 +35,8 @@ export default function TwoFactorAuthPage() {
           role="status"
           className="mt-4 rounded-[6px] border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-xs text-[#A16207]"
         >
-          TOTP MFA enrollment and backend verification are not yet enabled in this environment.
-          Fake verification codes are never accepted.
+          TOTP MFA enrollment and backend verification are not yet enabled in this environment. Fake
+          verification codes are never accepted.
         </div>
 
         <form

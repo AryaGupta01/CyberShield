@@ -52,7 +52,9 @@ export function createCorrelationRouter(requireAuth: RequestHandler): Router {
           });
         } else {
           existing.alerts.push(alert);
-          if ((SEVERITY_WEIGHT[alert.severity] ?? 0) > (SEVERITY_WEIGHT[existing.maxSeverity] ?? 0)) {
+          if (
+            (SEVERITY_WEIGHT[alert.severity] ?? 0) > (SEVERITY_WEIGHT[existing.maxSeverity] ?? 0)
+          ) {
             existing.maxSeverity = alert.severity;
           }
         }

@@ -54,14 +54,13 @@ function VerifyEmailContent() {
 
       {state === 'success' ? (
         <div className="mt-5 flex flex-col gap-3 rounded-[6px] border border-[#BBF7D0] bg-[#F0FDF4] p-4">
-          <Badge variant="success" className="w-fit">Email verified</Badge>
+          <Badge variant="success" className="w-fit">
+            Email verified
+          </Badge>
           <p className="text-xs text-[#166534]">
             Your email address has been verified. You can now sign in to your workspace.
           </p>
-          <Link
-            href="/login"
-            className="w-fit text-xs font-medium text-[#2563EB] hover:underline"
-          >
+          <Link href="/login" className="w-fit text-xs font-medium text-[#2563EB] hover:underline">
             Proceed to sign in
           </Link>
         </div>

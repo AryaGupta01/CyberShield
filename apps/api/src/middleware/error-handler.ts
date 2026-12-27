@@ -48,4 +48,3 @@ export function createErrorHandler(logger: Logger, metrics: MetricsRegistry): Er
     });
   };
 }
-

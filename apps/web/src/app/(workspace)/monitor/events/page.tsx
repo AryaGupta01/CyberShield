@@ -61,7 +61,10 @@ export default function LogExplorerPage() {
         title="Sign in required"
         description="Sign in to search normalized security events."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -77,10 +80,25 @@ export default function LogExplorerPage() {
       render: (r) => new Date(r.eventTime).toISOString().replace('T', ' ').slice(0, 19),
     },
     { key: 'severity', header: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
-    { key: 'action', header: 'Action', className: 'font-mono text-xs font-medium', render: (r) => r.action },
+    {
+      key: 'action',
+      header: 'Action',
+      className: 'font-mono text-xs font-medium',
+      render: (r) => r.action,
+    },
     { key: 'category', header: 'Category', render: (r) => <Badge>{r.category}</Badge> },
-    { key: 'sourceIp', header: 'Source IP', className: 'font-mono text-xs text-[#475569]', render: (r) => r.sourceIp ?? '—' },
-    { key: 'message', header: 'Message', className: 'max-w-xs truncate text-xs text-[#475569]', render: (r) => r.message || '—' },
+    {
+      key: 'sourceIp',
+      header: 'Source IP',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => r.sourceIp ?? '—',
+    },
+    {
+      key: 'message',
+      header: 'Message',
+      className: 'max-w-xs truncate text-xs text-[#475569]',
+      render: (r) => r.message || '—',
+    },
   ];
 
   const pagination = eventsQuery.data?.meta.pagination;

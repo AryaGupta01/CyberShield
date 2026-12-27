@@ -16,4 +16,3 @@ export const apiClient = createApiClient({
     }
   },
 });
-

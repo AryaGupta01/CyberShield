@@ -3,6 +3,7 @@
 > **Execution rule:** Implement module-by-module in dependency order. Do NOT implement all 42 screens simultaneously. Every module ships with real API integration (or explicitly labeled dev fixtures only during visual review), loading/empty/error/unauthorized states, typecheck, lint, and tests.
 
 ## Priority Order
+
 1. **Design Tokens (`packages/design-tokens`)**
    - Add `--cs-color-green-ink: #166534`, `--cs-sidebar-width: 240px`, `--cs-topbar-height: 64px`.
    - Align `StatusBadge` success/resolved text to `#166534`.

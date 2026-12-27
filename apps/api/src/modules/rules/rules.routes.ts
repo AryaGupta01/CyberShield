@@ -142,7 +142,11 @@ export function createRulesRouter(requireAuth: RequestHandler): Router {
         metadata: { version: updated.version },
       });
 
-      sendSuccess(res, { id: updated._id.toString(), status: updated.status, version: updated.version });
+      sendSuccess(res, {
+        id: updated._id.toString(),
+        status: updated.status,
+        version: updated.version,
+      });
     }),
   );
 

@@ -1,7 +1,9 @@
 # Changelog
 
 ## [0.1.0] - 2026-12-21
+
 ### Added (Phase 0 — Production Software Foundation)
+
 - Turborepo + pnpm monorepo with shared TypeScript and ESLint configs
 - Core packages: `types`, `permissions`, `logger`, `config`, `security`, `validation`, `observability`, `queue`, `database`, `testing`, `design-tokens`, `ui`, `api-client`
 - Express modular monolith API (`apps/api`) with `/api/v1`, OpenAPI/Swagger UI, Socket.io authenticated rooms, health/readiness probes, and restricted Prometheus `/metrics`
@@ -11,4 +13,3 @@
 - GitHub Actions CI pipeline and Dependabot config
 - Unit, integration, tenant-isolation, RBAC, and Playwright E2E test suites
 - Persistent `AGENTS.md`, `.agent/rules/`, `.agent/workflows/`, ADRs `0001`–`0004`, and PRD-aligned docs
-

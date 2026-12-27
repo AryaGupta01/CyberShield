@@ -59,11 +59,20 @@ interface AnomaliesResponse {
 }
 
 interface TasksResponse {
-  summary: { pendingApprovals: number; openIncidents: number; openAlerts: number; totalTasks: number };
+  summary: {
+    pendingApprovals: number;
+    openIncidents: number;
+    openAlerts: number;
+    totalTasks: number;
+  };
 }
 
 interface CoverageResponse {
-  summary: { modeledCoveragePercent: number; activeSourcesCount: number; staleSourcesCount: number };
+  summary: {
+    modeledCoveragePercent: number;
+    activeSourcesCount: number;
+    staleSourcesCount: number;
+  };
 }
 
 const SEVERITY_BARS = [
@@ -158,22 +167,57 @@ export default function SocWorkspacePage() {
     }));
 
   const metricRow1 = [
-    { label: 'Events processed', value: kpis.eventsIngested, note: 'Stored in MongoDB', href: '/monitor/events' },
-    { label: 'Active security alerts', value: kpis.openAlerts, note: 'Open / investigating', href: '/detect/alerts' },
-    { label: 'Critical alerts', value: criticalCount, note: 'Highest priority queue', href: '/detect/alerts' },
-    { label: 'Enabled rules', value: kpis.enabledRules, note: 'Active detection rules', href: '/detect/rules' },
+    {
+      label: 'Events processed',
+      value: kpis.eventsIngested,
+      note: 'Stored in MongoDB',
+      href: '/monitor/events',
+    },
+    {
+      label: 'Active security alerts',
+      value: kpis.openAlerts,
+      note: 'Open / investigating',
+      href: '/detect/alerts',
+    },
+    {
+      label: 'Critical alerts',
+      value: criticalCount,
+      note: 'Highest priority queue',
+      href: '/detect/alerts',
+    },
+    {
+      label: 'Enabled rules',
+      value: kpis.enabledRules,
+      note: 'Active detection rules',
+      href: '/detect/rules',
+    },
   ];
 
   const metricRow2 = [
-    { label: 'Open incidents', value: kpis.openIncidents, note: 'Active case queue', href: '/respond/incidents' },
+    {
+      label: 'Open incidents',
+      value: kpis.openIncidents,
+      note: 'Active case queue',
+      href: '/respond/incidents',
+    },
     {
       label: 'Connected sources',
       value: kpis.activeSources,
       note: `${Math.max(0, kpis.activeSources - staleSources)} healthy · ${staleSources} stale`,
       href: '/monitor/sources',
     },
-    { label: 'Pending approvals', value: pendingApprovals, note: 'Awaiting human review', href: '/respond/approvals' },
-    { label: 'Modeled coverage', value: `${modeledCoverage}%`, note: 'Digital twin heuristic', href: '/detect/coverage' },
+    {
+      label: 'Pending approvals',
+      value: pendingApprovals,
+      note: 'Awaiting human review',
+      href: '/respond/approvals',
+    },
+    {
+      label: 'Modeled coverage',
+      value: `${modeledCoverage}%`,
+      note: 'Digital twin heuristic',
+      href: '/detect/coverage',
+    },
   ];
 
   const alertCols: DataTableColumn<OverviewResponse['recentAlerts'][number]>[] = [
@@ -269,7 +313,11 @@ export default function SocWorkspacePage() {
                 <AreaChart data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis dataKey="hour" tick={{ fontSize: 10, fill: '#64748B' }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#64748B' }} width={32} />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fontSize: 10, fill: '#64748B' }}
+                    width={32}
+                  />
                   <Tooltip />
                   <Area
                     type="monotone"
@@ -292,7 +340,10 @@ export default function SocWorkspacePage() {
               const count = sevMap.get(bar.key) ?? 0;
               const pct = totalAlertsCount > 0 ? Math.round((count / totalAlertsCount) * 100) : 0;
               return (
-                <div key={bar.key} className="grid grid-cols-[88px_1fr_28px] items-center gap-2 text-xs">
+                <div
+                  key={bar.key}
+                  className="grid grid-cols-[88px_1fr_28px] items-center gap-2 text-xs"
+                >
                   <span className="text-[#475569]">{bar.label}</span>
                   <div className="h-[7px] overflow-hidden rounded-full bg-[#F1F5F9]">
                     <div
@@ -359,29 +410,39 @@ export default function SocWorkspacePage() {
 
       {/* Bottom Compact Operational Strip */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Link href="/monitor/sources" className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]">
+        <Link
+          href="/monitor/sources"
+          className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]"
+        >
           <div className="text-xs font-semibold text-[#0F172A]">Source health</div>
           <div className="mt-0.5 text-[11px] text-[#64748B]">
             {Math.max(0, kpis.activeSources - staleSources)} healthy · {staleSources} stale
           </div>
         </Link>
-        <Link href="/respond/approvals" className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]">
+        <Link
+          href="/respond/approvals"
+          className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]"
+        >
           <div className="text-xs font-semibold text-[#0F172A]">Pending approvals</div>
           <div className="mt-0.5 text-[11px] text-[#64748B]">
             {pendingApprovals} awaiting human decision
           </div>
         </Link>
-        <Link href="/detect/debt-radar" className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]">
+        <Link
+          href="/detect/debt-radar"
+          className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]"
+        >
           <div className="text-xs font-semibold text-[#0F172A]">Detection Debt Radar</div>
           <div className="mt-0.5 text-[11px] text-[#64748B]">
             Inspect rule hygiene &amp; FP heuristics
           </div>
         </Link>
-        <Link href="/tasks" className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]">
+        <Link
+          href="/tasks"
+          className="rounded-[8px] border border-[#E2E8F0] bg-white p-3.5 hover:border-[#2563EB]"
+        >
           <div className="text-xs font-semibold text-[#0F172A]">Analyst tasks</div>
-          <div className="mt-0.5 text-[11px] text-[#64748B]">
-            {totalTasks} open action items
-          </div>
+          <div className="mt-0.5 text-[11px] text-[#64748B]">{totalTasks} open action items</div>
         </Link>
       </section>
     </div>

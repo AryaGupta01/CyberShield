@@ -40,7 +40,11 @@ async function bootstrap(): Promise<void> {
 
       if (processedKeys.has(context.idempotencyKey)) {
         logger.info(
-          { jobId: job.id, correlationId: context.correlationId, idempotencyKey: context.idempotencyKey },
+          {
+            jobId: job.id,
+            correlationId: context.correlationId,
+            idempotencyKey: context.idempotencyKey,
+          },
           'Duplicate job skipped (idempotent consumer)',
         );
         return { skipped: true };
@@ -115,4 +119,3 @@ bootstrap().catch((err) => {
   console.error('Fatal worker bootstrap error:', err);
   process.exit(1);
 });
-

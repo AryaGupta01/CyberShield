@@ -45,7 +45,13 @@ export default function IocManagementPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: () => apiClient.post('/iocs', { type, value: value.trim(), confidence: Number(confidence) || 70, source }),
+    mutationFn: () =>
+      apiClient.post('/iocs', {
+        type,
+        value: value.trim(),
+        confidence: Number(confidence) || 70,
+        source,
+      }),
     onSuccess: () => {
       setCreateOpen(false);
       setValue('');
@@ -63,17 +69,47 @@ export default function IocManagementPage() {
       <EmptyState
         title="Sign in required"
         description="Sign in to manage threat indicators (IOCs)."
-        action={<Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">Sign in</Link>}
+        action={
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
+            Sign in
+          </Link>
+        }
       />
     );
   }
 
   const columns: DataTableColumn<IocRow>[] = [
     { key: 'type', header: 'Type', render: (r) => <Badge variant="info">{r.type}</Badge> },
-    { key: 'value', header: 'Indicator Value', className: 'font-mono text-xs font-medium', render: (r) => r.value },
-    { key: 'confidence', header: 'Confidence', className: 'font-mono text-xs', render: (r) => `${r.confidence}%` },
-    { key: 'source', header: 'Source', className: 'text-xs text-[#475569]', render: (r) => r.source },
-    { key: 'actions', header: 'Actions', render: (r) => <Button variant="ghost" size="sm" onClick={() => deleteMutation.mutate(r.id)}>Delete</Button> },
+    {
+      key: 'value',
+      header: 'Indicator Value',
+      className: 'font-mono text-xs font-medium',
+      render: (r) => r.value,
+    },
+    {
+      key: 'confidence',
+      header: 'Confidence',
+      className: 'font-mono text-xs',
+      render: (r) => `${r.confidence}%`,
+    },
+    {
+      key: 'source',
+      header: 'Source',
+      className: 'text-xs text-[#475569]',
+      render: (r) => r.source,
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (r) => (
+        <Button variant="ghost" size="sm" onClick={() => deleteMutation.mutate(r.id)}>
+          Delete
+        </Button>
+      ),
+    },
   ];
 
   return (
@@ -82,7 +118,11 @@ export default function IocManagementPage() {
         eyebrow="INTELLIGENCE / IOC REGISTRY"
         title="IOC Management"
         description="Manage tenant-scoped Indicators of Compromise (IP, Domain, URL, Hash)."
-        actions={<Button variant="primary" size="md" onClick={() => setCreateOpen(true)}>Add IOC</Button>}
+        actions={
+          <Button variant="primary" size="md" onClick={() => setCreateOpen(true)}>
+            Add IOC
+          </Button>
+        }
       />
       <DataTable
         columns={columns}
@@ -100,15 +140,29 @@ export default function IocManagementPage() {
         title="Add Indicator of Compromise"
         footer={
           <>
-            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>Cancel</Button>
-            <Button variant="primary" size="sm" loading={createMutation.isPending} disabled={value.trim().length < 2} onClick={() => createMutation.mutate()}>Save IOC</Button>
+            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              loading={createMutation.isPending}
+              disabled={value.trim().length < 2}
+              onClick={() => createMutation.mutate()}
+            >
+              Save IOC
+            </Button>
           </>
         }
       >
         <div className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Type" htmlFor="ioc-type">
-              <Select id="ioc-type" value={type} onChange={(e) => setType(e.target.value as IocRow['type'])}>
+              <Select
+                id="ioc-type"
+                value={type}
+                onChange={(e) => setType(e.target.value as IocRow['type'])}
+              >
                 <option value="IP">IP</option>
                 <option value="DOMAIN">Domain</option>
                 <option value="URL">URL</option>
@@ -116,11 +170,23 @@ export default function IocManagementPage() {
               </Select>
             </FormField>
             <FormField label="Confidence (%)" htmlFor="ioc-conf">
-              <Input id="ioc-conf" type="number" min={0} max={100} value={confidence} onChange={(e) => setConfidence(e.target.value)} />
+              <Input
+                id="ioc-conf"
+                type="number"
+                min={0}
+                max={100}
+                value={confidence}
+                onChange={(e) => setConfidence(e.target.value)}
+              />
             </FormField>
           </div>
           <FormField label="Value" htmlFor="ioc-val" required>
-            <Input id="ioc-val" value={value} onChange={(e) => setValue(e.target.value)} placeholder="198.51.100.42" />
+            <Input
+              id="ioc-val"
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder="198.51.100.42"
+            />
           </FormField>
           <FormField label="Source" htmlFor="ioc-src">
             <Input id="ioc-src" value={source} onChange={(e) => setSource(e.target.value)} />

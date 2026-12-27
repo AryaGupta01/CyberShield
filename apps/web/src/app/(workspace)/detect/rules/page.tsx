@@ -86,7 +86,10 @@ export default function DetectionRulesPage() {
         title="Sign in required"
         description="Sign in to author and publish detection rules."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -95,7 +98,12 @@ export default function DetectionRulesPage() {
   }
 
   const columns: DataTableColumn<RuleRow>[] = [
-    { key: 'code', header: 'Rule ID', className: 'min-w-[96px] font-mono text-xs text-[#475569]', render: (r) => r.ruleCode },
+    {
+      key: 'code',
+      header: 'Rule ID',
+      className: 'min-w-[96px] font-mono text-xs text-[#475569]',
+      render: (r) => r.ruleCode,
+    },
     { key: 'name', header: 'Rule Name', className: 'font-medium', render: (r) => r.name },
     {
       key: 'condition',
@@ -160,7 +168,9 @@ export default function DetectionRulesPage() {
         description="Draft rules do not trigger alerts until published."
         footer={
           <>
-            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>Cancel</Button>
+            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>
+              Cancel
+            </Button>
             <Button
               variant="primary"
               size="sm"
@@ -175,11 +185,20 @@ export default function DetectionRulesPage() {
       >
         <div className="flex flex-col gap-4">
           <FormField label="Rule Name" htmlFor="rule-name" required>
-            <Input id="rule-name" placeholder="Repeated authentication failure" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input
+              id="rule-name"
+              placeholder="Repeated authentication failure"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
           </FormField>
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Severity" htmlFor="rule-sev">
-              <Select id="rule-sev" value={severity} onChange={(e) => setSeverity(e.target.value as Severity)}>
+              <Select
+                id="rule-sev"
+                value={severity}
+                onChange={(e) => setSeverity(e.target.value as Severity)}
+              >
                 <option value="CRITICAL">Critical</option>
                 <option value="HIGH">High</option>
                 <option value="MEDIUM">Medium</option>
@@ -187,7 +206,11 @@ export default function DetectionRulesPage() {
               </Select>
             </FormField>
             <FormField label="Field" htmlFor="rule-field">
-              <Select id="rule-field" value={conditionField} onChange={(e) => setConditionField(e.target.value)}>
+              <Select
+                id="rule-field"
+                value={conditionField}
+                onChange={(e) => setConditionField(e.target.value)}
+              >
                 <option value="action">action</option>
                 <option value="category">category</option>
                 <option value="outcome">outcome</option>
@@ -199,7 +222,11 @@ export default function DetectionRulesPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Operator" htmlFor="rule-op">
-              <Select id="rule-op" value={conditionOperator} onChange={(e) => setConditionOperator(e.target.value)}>
+              <Select
+                id="rule-op"
+                value={conditionOperator}
+                onChange={(e) => setConditionOperator(e.target.value)}
+              >
                 <option value="CONTAINS">Contains</option>
                 <option value="EQUALS">Equals</option>
                 <option value="EXISTS">Exists</option>
@@ -207,7 +234,11 @@ export default function DetectionRulesPage() {
               </Select>
             </FormField>
             <FormField label="Value" htmlFor="rule-val" required>
-              <Input id="rule-val" value={conditionValue} onChange={(e) => setConditionValue(e.target.value)} />
+              <Input
+                id="rule-val"
+                value={conditionValue}
+                onChange={(e) => setConditionValue(e.target.value)}
+              />
             </FormField>
           </div>
         </div>

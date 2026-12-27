@@ -23,7 +23,8 @@ import { createApp } from './app';
 const testDbName = `cybershield_integration_${Date.now()}`;
 const env = loadApiEnv({
   NODE_ENV: 'test',
-  MONGODB_URI: process.env.MONGODB_URI ?? `mongodb://127.0.0.1:27017/${testDbName}?directConnection=true`,
+  MONGODB_URI:
+    process.env.MONGODB_URI ?? `mongodb://127.0.0.1:27017/${testDbName}?directConnection=true`,
   MONGODB_DB_NAME: testDbName,
   REDIS_URL: 'redis://127.0.0.1:6379',
   JWT_ACCESS_SECRET: 'test-access-secret-minimum-32-characters-long',
@@ -240,4 +241,3 @@ describe('CyberShield API — Phase 0 integration & security tests', () => {
     expect(metricsRes.text).toContain('cybershield_http_requests_total');
   });
 });
-

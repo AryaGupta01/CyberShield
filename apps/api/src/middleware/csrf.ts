@@ -23,11 +23,14 @@ export function createCsrfMiddleware(env: ApiEnv) {
       next();
       return;
     }
-    if (!headerToken || cookieToken !== headerToken || !verifyCsrfToken(headerToken, 'cs-session', env.CSRF_SECRET)) {
+    if (
+      !headerToken ||
+      cookieToken !== headerToken ||
+      !verifyCsrfToken(headerToken, 'cs-session', env.CSRF_SECRET)
+    ) {
       next(new AppError({ statusCode: 403, code: 'CSRF_INVALID', message: 'Invalid CSRF token' }));
       return;
     }
     next();
   };
 }
-

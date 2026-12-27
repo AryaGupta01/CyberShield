@@ -66,8 +66,7 @@ export default function IncidentTimeMachinePage() {
   const listQuery = useQuery({
     queryKey: ['incidents-tm-list', activeOrganization?.id],
     enabled: Boolean(accessToken && activeOrganization?.id),
-    queryFn: () =>
-      apiClient.get<{ items: IncidentListItem[] }>('/incidents?limit=50'),
+    queryFn: () => apiClient.get<{ items: IncidentListItem[] }>('/incidents?limit=50'),
   });
 
   React.useEffect(() => {
@@ -92,7 +91,10 @@ export default function IncidentTimeMachinePage() {
         title="Sign in required"
         description="Sign in to reconstruct historical incident timelines."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -115,7 +117,10 @@ export default function IncidentTimeMachinePage() {
           title="No incidents available"
           description="Create an incident to reconstruct its point-in-time timeline."
           action={
-            <Link href="/respond/incidents" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+            <Link
+              href="/respond/incidents"
+              className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+            >
               Open Incidents
             </Link>
           }
@@ -124,7 +129,11 @@ export default function IncidentTimeMachinePage() {
         <>
           <div className="grid gap-3 rounded-[8px] border border-[#E2E8F0] bg-white p-4 md:grid-cols-3">
             <FormField label="Incident" htmlFor="tm-inc">
-              <Select id="tm-inc" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
+              <Select
+                id="tm-inc"
+                value={selectedId}
+                onChange={(e) => setSelectedId(e.target.value)}
+              >
                 {incidents.map((i) => (
                   <option key={i.id} value={i.id}>
                     {i.incidentCode} — {i.title}
@@ -132,7 +141,11 @@ export default function IncidentTimeMachinePage() {
                 ))}
               </Select>
             </FormField>
-            <FormField label="As Of (Point in Time)" htmlFor="tm-asof" hint="Leave blank for current snapshot">
+            <FormField
+              label="As Of (Point in Time)"
+              htmlFor="tm-asof"
+              hint="Leave blank for current snapshot"
+            >
               <Input
                 id="tm-asof"
                 type="datetime-local"
@@ -152,7 +165,9 @@ export default function IncidentTimeMachinePage() {
           ) : tmQuery.error ? (
             <ErrorState
               title="Unable to reconstruct timeline"
-              description={tmQuery.error instanceof Error ? tmQuery.error.message : 'Request failed'}
+              description={
+                tmQuery.error instanceof Error ? tmQuery.error.message : 'Request failed'
+              }
             />
           ) : tmQuery.data ? (
             <div className="flex flex-col gap-4">
@@ -168,7 +183,8 @@ export default function IncidentTimeMachinePage() {
                   <StatusBadge status={tmQuery.data.incident.currentStatus} />
                 </div>
                 <span className="font-mono text-xs text-[#64748B]">
-                  Snapshot: {new Date(tmQuery.data.asOf).toISOString().replace('T', ' ').slice(0, 19)} UTC
+                  Snapshot:{' '}
+                  {new Date(tmQuery.data.asOf).toISOString().replace('T', ' ').slice(0, 19)} UTC
                 </span>
               </div>
 
@@ -192,7 +208,8 @@ export default function IncidentTimeMachinePage() {
                           <span className="text-sm font-medium text-[#0F172A]">{entry.title}</span>
                         </div>
                         <span className="font-mono text-xs text-[#64748B]">
-                          {new Date(entry.occurredAt).toISOString().replace('T', ' ').slice(0, 19)} UTC
+                          {new Date(entry.occurredAt).toISOString().replace('T', ' ').slice(0, 19)}{' '}
+                          UTC
                         </span>
                       </div>
                       <p className="text-xs text-[#475569]">{entry.detail}</p>

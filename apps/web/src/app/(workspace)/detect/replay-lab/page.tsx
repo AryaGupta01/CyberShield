@@ -52,7 +52,11 @@ interface ReplayRunRow {
   ruleName: string;
   ruleVersion: number;
   baselineCondition: { conditionField: string; conditionOperator: string; conditionValue: string };
-  candidateCondition: { conditionField: string; conditionOperator: string; conditionValue: string } | null;
+  candidateCondition: {
+    conditionField: string;
+    conditionOperator: string;
+    conditionValue: string;
+  } | null;
   windowHours: number;
   eventsScanned: number;
   baselineMatches: number;
@@ -74,7 +78,9 @@ export default function DetectionReplayLabPage() {
   const [selectedRuleId, setSelectedRuleId] = React.useState('');
   const [compareMode, setCompareMode] = React.useState(false);
   const [candField, setCandField] = React.useState('action');
-  const [candOp, setCandOp] = React.useState<'EQUALS' | 'CONTAINS' | 'GREATER_THAN' | 'EXISTS'>('CONTAINS');
+  const [candOp, setCandOp] = React.useState<'EQUALS' | 'CONTAINS' | 'GREATER_THAN' | 'EXISTS'>(
+    'CONTAINS',
+  );
   const [candVal, setCandVal] = React.useState('');
   const [windowHours, setWindowHours] = React.useState('168');
   const [sampleLimit, setSampleLimit] = React.useState('200');
@@ -143,11 +149,36 @@ export default function DetectionReplayLabPage() {
   }
 
   const columns: DataTableColumn<ReplayRunRow>[] = [
-    { key: 'code', header: 'Run ID', className: 'min-w-[96px] font-mono text-xs text-[#475569]', render: (r) => r.runCode },
-    { key: 'rule', header: 'Rule', className: 'font-medium', render: (r) => `${r.ruleCode} · ${r.ruleName}` },
-    { key: 'scanned', header: 'Scanned', className: 'font-mono text-xs', render: (r) => r.eventsScanned },
-    { key: 'base', header: 'Baseline', className: 'font-mono text-xs', render: (r) => r.baselineMatches },
-    { key: 'cand', header: 'Candidate', className: 'font-mono text-xs', render: (r) => r.candidateMatches ?? '—' },
+    {
+      key: 'code',
+      header: 'Run ID',
+      className: 'min-w-[96px] font-mono text-xs text-[#475569]',
+      render: (r) => r.runCode,
+    },
+    {
+      key: 'rule',
+      header: 'Rule',
+      className: 'font-medium',
+      render: (r) => `${r.ruleCode} · ${r.ruleName}`,
+    },
+    {
+      key: 'scanned',
+      header: 'Scanned',
+      className: 'font-mono text-xs',
+      render: (r) => r.eventsScanned,
+    },
+    {
+      key: 'base',
+      header: 'Baseline',
+      className: 'font-mono text-xs',
+      render: (r) => r.baselineMatches,
+    },
+    {
+      key: 'cand',
+      header: 'Candidate',
+      className: 'font-mono text-xs',
+      render: (r) => r.candidateMatches ?? '—',
+    },
     {
       key: 'delta',
       header: 'Delta',
@@ -155,12 +186,19 @@ export default function DetectionReplayLabPage() {
         r.deltaMatches === null ? (
           <span className="text-xs text-[#64748B]">—</span>
         ) : (
-          <Badge variant={r.deltaMatches === 0 ? 'muted' : r.deltaMatches > 0 ? 'warning' : 'success'}>
+          <Badge
+            variant={r.deltaMatches === 0 ? 'muted' : r.deltaMatches > 0 ? 'warning' : 'success'}
+          >
             {r.deltaMatches > 0 ? `+${r.deltaMatches}` : String(r.deltaMatches)}
           </Badge>
         ),
     },
-    { key: 'latency', header: 'Latency', className: 'font-mono text-xs text-[#64748B]', render: (r) => `${r.latencyMs} ms` },
+    {
+      key: 'latency',
+      header: 'Latency',
+      className: 'font-mono text-xs text-[#64748B]',
+      render: (r) => `${r.latencyMs} ms`,
+    },
     {
       key: 'mode',
       header: 'Mode',
@@ -192,7 +230,8 @@ export default function DetectionReplayLabPage() {
           <div>
             <h2 className="text-sm font-semibold text-[#0F172A]">Run Sandbox Replay</h2>
             <p className="text-xs text-[#64748B]">
-              Evaluates real stored events from MongoDB. Zero live alerts or external notifications are dispatched.
+              Evaluates real stored events from MongoDB. Zero live alerts or external notifications
+              are dispatched.
             </p>
           </div>
           <Badge variant="info">Isolated Sandbox</Badge>
@@ -202,7 +241,11 @@ export default function DetectionReplayLabPage() {
           <div className="mb-4">
             <ErrorState
               title="Replay failed"
-              description={replayMutation.error instanceof Error ? replayMutation.error.message : 'Request failed'}
+              description={
+                replayMutation.error instanceof Error
+                  ? replayMutation.error.message
+                  : 'Request failed'
+              }
             />
           </div>
         ) : null}
@@ -280,7 +323,11 @@ export default function DetectionReplayLabPage() {
             {compareMode ? (
               <div className="grid gap-3 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 md:grid-cols-3">
                 <FormField label="Candidate Field" htmlFor="rpl-cf">
-                  <Select id="rpl-cf" value={candField} onChange={(e) => setCandField(e.target.value)}>
+                  <Select
+                    id="rpl-cf"
+                    value={candField}
+                    onChange={(e) => setCandField(e.target.value)}
+                  >
                     <option value="action">action</option>
                     <option value="category">category</option>
                     <option value="outcome">outcome</option>
@@ -375,7 +422,9 @@ export default function DetectionReplayLabPage() {
         open={Boolean(detailRun)}
         onClose={() => setDetailRun(null)}
         title={detailRun ? `${detailRun.runCode} · ${detailRun.ruleCode}` : ''}
-        subtitle={detailRun ? `${detailRun.eventsScanned} scanned · ${detailRun.latencyMs} ms` : undefined}
+        subtitle={
+          detailRun ? `${detailRun.eventsScanned} scanned · ${detailRun.latencyMs} ms` : undefined
+        }
       >
         {detailRun ? (
           <div className="flex flex-col gap-4">
@@ -383,16 +432,16 @@ export default function DetectionReplayLabPage() {
               <div className="font-semibold text-[#0F172A]">Baseline condition</div>
               <div className="mt-1 font-mono text-[#475569]">
                 {detailRun.baselineCondition.conditionField}{' '}
-                {detailRun.baselineCondition.conditionOperator}{' '}
-                &quot;{detailRun.baselineCondition.conditionValue}&quot;
+                {detailRun.baselineCondition.conditionOperator} &quot;
+                {detailRun.baselineCondition.conditionValue}&quot;
               </div>
               {detailRun.candidateCondition ? (
                 <>
                   <div className="mt-3 font-semibold text-[#0F172A]">Candidate condition</div>
                   <div className="mt-1 font-mono text-[#2563EB]">
                     {detailRun.candidateCondition.conditionField}{' '}
-                    {detailRun.candidateCondition.conditionOperator}{' '}
-                    &quot;{detailRun.candidateCondition.conditionValue}&quot;
+                    {detailRun.candidateCondition.conditionOperator} &quot;
+                    {detailRun.candidateCondition.conditionValue}&quot;
                   </div>
                 </>
               ) : null}

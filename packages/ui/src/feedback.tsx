@@ -179,4 +179,3 @@ export function Pagination({
     </div>
   );
 }
-

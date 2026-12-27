@@ -122,4 +122,3 @@ export const FOUNDATION_EVENTS: FoundationEventTypes = {
   MEMBER_INVITED: 'member.invited',
   SESSION_REVOKED: 'session.revoked',
 };
-

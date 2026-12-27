@@ -38,8 +38,7 @@ export default function OrganizationSettingsPage() {
   const orgQuery = useQuery({
     queryKey: ['organization', activeOrganization?.id],
     enabled: Boolean(accessToken && activeOrganization?.id),
-    queryFn: () =>
-      apiClient.get<OrganizationDetail>(`/organizations/${activeOrganization!.id}`),
+    queryFn: () => apiClient.get<OrganizationDetail>(`/organizations/${activeOrganization!.id}`),
   });
 
   const [name, setName] = React.useState('');
@@ -127,9 +126,7 @@ export default function OrganizationSettingsPage() {
             <Select
               id="org-region"
               value={dataRegion}
-              onChange={(e) =>
-                setDataRegion(e.target.value as 'us-east' | 'eu-west' | 'ap-south')
-              }
+              onChange={(e) => setDataRegion(e.target.value as 'us-east' | 'eu-west' | 'ap-south')}
               disabled={!can(PERMISSIONS.ORGANIZATION_UPDATE)}
             >
               <option value="us-east">US East</option>

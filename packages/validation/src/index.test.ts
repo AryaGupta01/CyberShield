@@ -34,4 +34,3 @@ describe('validation schemas', () => {
     expect(org.dataRegion).toBe('us-east');
   });
 });
-

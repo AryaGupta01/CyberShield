@@ -114,7 +114,8 @@ export const DEFAULT_ROLES: readonly RoleDefinition[] = [
     key: ROLE_KEYS.ORGANIZATION_OWNER,
     name: 'Organization Owner',
     scope: 'ORGANIZATION',
-    description: 'Full control over the organization, members, policies, security ops, and billing.',
+    description:
+      'Full control over the organization, members, policies, security ops, and billing.',
     permissions: [
       PERMISSIONS.ORGANIZATION_READ,
       PERMISSIONS.ORGANIZATION_UPDATE,
@@ -144,7 +145,8 @@ export const DEFAULT_ROLES: readonly RoleDefinition[] = [
     key: ROLE_KEYS.ORGANIZATION_ADMIN,
     name: 'Organization Admin',
     scope: 'ORGANIZATION',
-    description: 'Administers workspace settings, members, sources, and operations without billing.',
+    description:
+      'Administers workspace settings, members, sources, and operations without billing.',
     permissions: [
       PERMISSIONS.ORGANIZATION_READ,
       PERMISSIONS.ORGANIZATION_UPDATE,
@@ -225,7 +227,8 @@ export const DEFAULT_ROLES: readonly RoleDefinition[] = [
     key: ROLE_KEYS.INCIDENT_RESPONDER,
     name: 'Incident Responder',
     scope: 'ORGANIZATION',
-    description: 'Leads incident containment, evidence collection, and approved playbook execution.',
+    description:
+      'Leads incident containment, evidence collection, and approved playbook execution.',
     permissions: [
       PERMISSIONS.ORGANIZATION_READ,
       PERMISSIONS.LOGS_READ,
@@ -255,11 +258,7 @@ export const DEFAULT_ROLES: readonly RoleDefinition[] = [
     name: 'Auditor',
     scope: 'ORGANIZATION',
     description: 'Read-only access to organization metadata, evidence, and audit logs.',
-    permissions: [
-      PERMISSIONS.ORGANIZATION_READ,
-      PERMISSIONS.EVIDENCE_READ,
-      PERMISSIONS.AUDIT_READ,
-    ],
+    permissions: [PERMISSIONS.ORGANIZATION_READ, PERMISSIONS.EVIDENCE_READ, PERMISSIONS.AUDIT_READ],
   },
   {
     key: ROLE_KEYS.VIEWER,
@@ -329,4 +328,3 @@ export function hasAnyPermission(
   }
   return required.some((perm) => hasPermission(grantedPermissions, perm));
 }
-

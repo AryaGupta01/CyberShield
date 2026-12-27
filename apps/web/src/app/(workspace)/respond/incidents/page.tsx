@@ -173,9 +173,7 @@ export default function IncidentsPage() {
       key: 'title',
       header: 'Title',
       className: 'w-full font-medium',
-      render: (row) => (
-        <span className="text-[#2563EB] hover:underline">{row.title}</span>
-      ),
+      render: (row) => <span className="text-[#2563EB] hover:underline">{row.title}</span>,
     },
     {
       key: 'severity',
@@ -265,7 +263,7 @@ export default function IncidentsPage() {
             setPage(1);
           }}
         />
-        {(search || statusFilter || severityFilter) ? (
+        {search || statusFilter || severityFilter ? (
           <Button
             variant="ghost"
             size="sm"

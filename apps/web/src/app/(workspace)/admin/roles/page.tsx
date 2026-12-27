@@ -20,9 +20,7 @@ export default function RolesPage() {
       key: 'scope',
       header: 'Scope',
       className: 'min-w-[120px]',
-      render: (r) => (
-        <Badge variant={r.scope === 'PLATFORM' ? 'warning' : 'info'}>{r.scope}</Badge>
-      ),
+      render: (r) => <Badge variant={r.scope === 'PLATFORM' ? 'warning' : 'info'}>{r.scope}</Badge>,
     },
     {
       key: 'permissions',
@@ -50,11 +48,7 @@ export default function RolesPage() {
         title="Roles and Permissions"
         description="Canonical permission registry sourced directly from @cybershield/permissions. Platform operators do NOT receive default access to private tenant security data."
       />
-      <DataTable
-        columns={columns}
-        data={DEFAULT_ROLES}
-        rowKey={(r) => r.key}
-      />
+      <DataTable columns={columns} data={DEFAULT_ROLES} rowKey={(r) => r.key} />
     </div>
   );
 }

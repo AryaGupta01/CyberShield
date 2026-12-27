@@ -3,6 +3,7 @@
 This guide outlines the upgrade path from the free public demonstration profile (`DEPLOYMENT_PROFILE=free-cloud`) to a reliable enterprise production deployment (`DEPLOYMENT_PROFILE=production`).
 
 ## Recommended Enterprise Upgrades
+
 1. **Compute:** Upgrade Render Free Web Service to always-on instances (no cold starts) with autoscaling.
 2. **Background Workers:** Set `FEATURE_BACKGROUND_WORKERS_ENABLED=false` on the API and deploy `@cybershield/workers` independently (`infrastructure/docker/Dockerfile.workers`).
 3. **Database:** Upgrade MongoDB Atlas M0 → dedicated replica set (M10+) with automated backups, VPC peering, and IP allowlists.

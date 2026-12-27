@@ -84,4 +84,3 @@ export const useAuthStore = create<AuthState>((set) => ({
     }),
   setInitialized: (value) => set({ initialized: value }),
 }));
-

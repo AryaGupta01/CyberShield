@@ -56,9 +56,7 @@ export function Dialog({
             <h2 id="cs-dialog-title" className="text-base font-semibold text-[#0F172A]">
               {title}
             </h2>
-            {description ? (
-              <p className="mt-1 text-xs text-[#64748B]">{description}</p>
-            ) : null}
+            {description ? <p className="mt-1 text-xs text-[#64748B]">{description}</p> : null}
           </div>
           <button
             type="button"

@@ -42,4 +42,3 @@ export function createRequestLoggerMiddleware(logger: Logger, metrics: MetricsRe
     next();
   };
 }
-

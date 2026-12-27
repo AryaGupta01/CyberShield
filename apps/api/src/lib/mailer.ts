@@ -13,9 +13,7 @@ export function createMailService(env: ApiEnv, logger: Logger): MailService {
         host: env.SMTP_HOST,
         port: env.SMTP_PORT,
         secure: env.SMTP_SECURE,
-        auth: env.SMTP_USER
-          ? { user: env.SMTP_USER, pass: env.SMTP_PASSWORD }
-          : undefined,
+        auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASSWORD } : undefined,
       })
     : null;
 
@@ -25,10 +23,7 @@ export function createMailService(env: ApiEnv, logger: Logger): MailService {
       return;
     }
     if (!env.FEATURE_EMAIL_ENABLED || !transporter) {
-      logger.warn(
-        { subject },
-        'Outbound email skipped because FEATURE_EMAIL_ENABLED=false',
-      );
+      logger.warn({ subject }, 'Outbound email skipped because FEATURE_EMAIL_ENABLED=false');
       return;
     }
     try {
@@ -62,4 +57,3 @@ export function createMailService(env: ApiEnv, logger: Logger): MailService {
     },
   };
 }
-

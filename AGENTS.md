@@ -3,9 +3,11 @@
 > **Mandatory:** Read this file before modifying any code in this repository.
 
 ## Product Context
-CyberShield (*Collect. Detect. Investigate. Protect.*) is a multi-tenant Enterprise Security Intelligence Platform built as a **modular monolith API + independently deployable background workers + Next.js App Router frontend**.
+
+CyberShield (_Collect. Detect. Investigate. Protect._) is a multi-tenant Enterprise Security Intelligence Platform built as a **modular monolith API + independently deployable background workers + Next.js App Router frontend**.
 
 ## Non-Negotiable Engineering Rules
+
 1. **Read before writing:** Inspect existing modules, documentation (`docs/`), and `docs/engineering/AI_HANDOFF.md` before creating new files.
 2. **Reuse shared packages:** Never duplicate validation schemas, permissions, types, security helpers, or UI primitives.
 3. **Preserve module boundaries:** Controllers handle HTTP only; services contain business logic; repositories handle DB access; policies handle authorization.
@@ -26,4 +28,3 @@ CyberShield (*Collect. Detect. Investigate. Protect.*) is a multi-tenant Enterpr
 10. **Quality gates:** Do not delete tests to make builds pass. Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` (plus relevant integration tests) before declaring work complete.
 11. **Git discipline:** Follow Conventional Commits. Do NOT auto-commit, auto-push, or deploy without explicit user authorization.
 12. **Documentation:** Update `docs/engineering/PROJECT_STATUS.md`, `docs/engineering/AI_HANDOFF.md`, and relevant registries when behavior changes.
-

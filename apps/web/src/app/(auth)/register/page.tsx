@@ -47,13 +47,13 @@ export default function RegisterPage() {
         <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-[#0F172A]">
           Registration
         </h1>
-        <p className="mt-2 text-sm text-[#475569]">
-          Create your analyst account with a work email
-        </p>
+        <p className="mt-2 text-sm text-[#475569]">Create your analyst account with a work email</p>
 
         {success ? (
           <div className="mt-5 flex flex-col gap-3 rounded-[6px] border border-[#BBF7D0] bg-[#F0FDF4] p-4">
-            <Badge variant="success" className="w-fit">Account created</Badge>
+            <Badge variant="success" className="w-fit">
+              Account created
+            </Badge>
             <p className="text-xs text-[#166534]">
               Check your email inbox (or local Mailpit UI on port 8025) to verify your address
               before signing in.

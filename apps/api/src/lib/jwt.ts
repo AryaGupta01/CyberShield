@@ -9,10 +9,7 @@ export interface AccessTokenPayload {
   typ: 'access';
 }
 
-export function signAccessToken(
-  env: ApiEnv,
-  payload: Omit<AccessTokenPayload, 'typ'>,
-): string {
+export function signAccessToken(env: ApiEnv, payload: Omit<AccessTokenPayload, 'typ'>): string {
   const options: SignOptions = {
     issuer: env.JWT_ISSUER,
     audience: env.JWT_AUDIENCE,
@@ -34,4 +31,3 @@ export function verifyAccessToken(env: ApiEnv, token: string): AccessTokenPayloa
   }
   return decoded;
 }
-

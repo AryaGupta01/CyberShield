@@ -3,7 +3,13 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, ShieldCheck } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ShieldCheck,
+} from 'lucide-react';
 import { cn } from '@cybershield/ui';
 import { CyberShieldLogo, CyberShieldMark } from '@/components/shared/cybershield-logo';
 import { NAV_SECTIONS } from './nav-config';
@@ -23,7 +29,12 @@ export function AppSidebar({ collapsed, onToggleCollapse, onNavigate }: AppSideb
       const hasActive = section.items.some(
         (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
       );
-      initial[section.id] = hasActive || section.id === 'workspace' || section.id === 'monitor' || section.id === 'detect' || section.id === 'respond';
+      initial[section.id] =
+        hasActive ||
+        section.id === 'workspace' ||
+        section.id === 'monitor' ||
+        section.id === 'detect' ||
+        section.id === 'respond';
     }
     return initial;
   });
@@ -43,7 +54,11 @@ export function AppSidebar({ collapsed, onToggleCollapse, onNavigate }: AppSideb
       {/* Brand header (64px matching Figma 2:3596) */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#E2E8F0] px-3">
         <Link href="/overview" className="min-w-0" onClick={onNavigate}>
-          {collapsed ? <CyberShieldMark size={32} /> : <CyberShieldLogo variant="lockup" size={32} />}
+          {collapsed ? (
+            <CyberShieldMark size={32} />
+          ) : (
+            <CyberShieldLogo variant="lockup" size={32} />
+          )}
         </Link>
         <button
           type="button"
@@ -85,8 +100,7 @@ export function AppSidebar({ collapsed, onToggleCollapse, onNavigate }: AppSideb
                 {isOpen
                   ? section.items.map((item) => {
                       const Icon = item.icon;
-                      const active =
-                        pathname === item.href || pathname.startsWith(`${item.href}/`);
+                      const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                       return (
                         <Link
                           key={item.href}

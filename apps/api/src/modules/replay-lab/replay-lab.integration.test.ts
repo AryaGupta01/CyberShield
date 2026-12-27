@@ -24,7 +24,8 @@ import { createApp } from '../../app';
 const testDbName = `cybershield_replay_test_${Date.now()}`;
 const env = loadApiEnv({
   NODE_ENV: 'test',
-  MONGODB_URI: process.env.MONGODB_URI ?? `mongodb://127.0.0.1:27017/${testDbName}?directConnection=true`,
+  MONGODB_URI:
+    process.env.MONGODB_URI ?? `mongodb://127.0.0.1:27017/${testDbName}?directConnection=true`,
   MONGODB_DB_NAME: testDbName,
   REDIS_URL: 'redis://127.0.0.1:6379',
   JWT_ACCESS_SECRET: 'test-access-secret-minimum-32-characters-long',
@@ -109,9 +110,36 @@ describe('Detection Replay Lab & Debt Radar (DET-02) integration tests', () => {
     // Seed 3 real events in Org A
     const now = new Date();
     await SecurityEventModel.insertMany([
-      { organizationId: tenantA.orgId, eventId: 'e1', category: 'auth', action: 'auth.login_failed', outcome: 'FAILURE', severity: 'HIGH', eventTime: now, receivedAt: now },
-      { organizationId: tenantA.orgId, eventId: 'e2', category: 'auth', action: 'auth.login_failed_mfa', outcome: 'FAILURE', severity: 'HIGH', eventTime: now, receivedAt: now },
-      { organizationId: tenantA.orgId, eventId: 'e3', category: 'auth', action: 'auth.login_succeeded', outcome: 'SUCCESS', severity: 'INFO', eventTime: now, receivedAt: now },
+      {
+        organizationId: tenantA.orgId,
+        eventId: 'e1',
+        category: 'auth',
+        action: 'auth.login_failed',
+        outcome: 'FAILURE',
+        severity: 'HIGH',
+        eventTime: now,
+        receivedAt: now,
+      },
+      {
+        organizationId: tenantA.orgId,
+        eventId: 'e2',
+        category: 'auth',
+        action: 'auth.login_failed_mfa',
+        outcome: 'FAILURE',
+        severity: 'HIGH',
+        eventTime: now,
+        receivedAt: now,
+      },
+      {
+        organizationId: tenantA.orgId,
+        eventId: 'e3',
+        category: 'auth',
+        action: 'auth.login_succeeded',
+        outcome: 'SUCCESS',
+        severity: 'INFO',
+        eventTime: now,
+        receivedAt: now,
+      },
     ]);
 
     // Check Debt Radar BEFORE replay: rule is untested (+25) + draft (+15) = 40

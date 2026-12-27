@@ -8,10 +8,7 @@ import type Redis from 'ioredis';
 import { parseCorsOrigins, type ApiEnv } from '@cybershield/config';
 import type { Logger } from '@cybershield/logger';
 import type { MetricsRegistry } from '@cybershield/observability';
-import type {
-  FoundationVerificationJobPayload,
-  Queue,
-} from '@cybershield/queue';
+import type { FoundationVerificationJobPayload, Queue } from '@cybershield/queue';
 import { sanitizeNoSqlInput } from '@cybershield/security';
 import { createMailService } from './lib/mailer';
 import { createRequireAuth } from './middleware/auth';
@@ -90,7 +87,13 @@ export function createApp(options: CreateAppOptions): Express {
       origin: parseCorsOrigins(env.CORS_ALLOWED_ORIGINS),
       credentials: true,
       methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'x-organization-id', 'x-request-id', 'x-csrf-token'],
+      allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'x-organization-id',
+        'x-request-id',
+        'x-csrf-token',
+      ],
     }),
   );
 
@@ -177,4 +180,3 @@ export function createApp(options: CreateAppOptions): Express {
 
   return app;
 }
-

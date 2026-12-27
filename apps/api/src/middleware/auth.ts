@@ -78,7 +78,8 @@ export async function requireTenantContext(
     }
 
     const headerOrgId = req.header('x-organization-id');
-    const paramOrgId = typeof req.params.organizationId === 'string' ? req.params.organizationId : undefined;
+    const paramOrgId =
+      typeof req.params.organizationId === 'string' ? req.params.organizationId : undefined;
     const candidateOrgId = paramOrgId ?? headerOrgId ?? req.principal.organizationId;
 
     if (!candidateOrgId) {
@@ -147,4 +148,3 @@ export function requirePlatformAdmin(req: Request, _res: Response, next: NextFun
   }
   next();
 }
-

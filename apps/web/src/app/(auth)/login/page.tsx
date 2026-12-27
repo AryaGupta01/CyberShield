@@ -88,94 +88,83 @@ export default function LoginPage() {
   return (
     <AccountAccessShell>
       <div className="w-full max-w-[456px] rounded-[8px] border border-[#E2E8F0] bg-white p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
-            ACCOUNT ACCESS
-          </p>
-          <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-[#0F172A]">
-            Login
-          </h1>
-          <p className="mt-2 text-sm text-[#475569]">
-            Sign in securely to your organization.
-          </p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+          ACCOUNT ACCESS
+        </p>
+        <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-[#0F172A]">
+          Login
+        </h1>
+        <p className="mt-2 text-sm text-[#475569]">Sign in securely to your organization.</p>
 
-          {error ? (
-            <div className="mt-4">
-              <ErrorState title="Authentication failed" description={error} />
-            </div>
-          ) : null}
+        {error ? (
+          <div className="mt-4">
+            <ErrorState title="Authentication failed" description={error} />
+          </div>
+        ) : null}
 
-          {ssoNotice ? (
-            <div
-              role="status"
-              className="mt-4 rounded-[6px] border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-xs text-[#1D4ED8]"
-            >
-              Enterprise SAML/OIDC SSO is not configured in this environment. Use your work email
-              and password to sign in.
-            </div>
-          ) : null}
+        {ssoNotice ? (
+          <div
+            role="status"
+            className="mt-4 rounded-[6px] border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-xs text-[#1D4ED8]"
+          >
+            Enterprise SAML/OIDC SSO is not configured in this environment. Use your work email and
+            password to sign in.
+          </div>
+        ) : null}
 
-          <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3.5">
-            <FormField label="Work email" htmlFor="email" required>
+        <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3.5">
+          <FormField label="Work email" htmlFor="email" required>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="name@company.example"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-[38px]"
+              required
+            />
+          </FormField>
+
+          <FormField label="Password" htmlFor="password" required>
+            <div className="relative">
               <Input
-                id="email"
-                type="email"
-                autoComplete="email"
-                placeholder="name@company.example"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-[38px]"
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-[38px] pr-14"
                 required
               />
-            </FormField>
-
-            <FormField label="Password" htmlFor="password" required>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-[38px] pr-14"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8]"
-                >
-                  {showPassword ? 'Hide' : 'Show'}
-                </button>
-              </div>
-            </FormField>
-
-            <div className="pt-1">
-              <Button type="submit" variant="primary" size="md" loading={loading}>
-                Sign in
-              </Button>
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8]"
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
             </div>
-          </form>
+          </FormField>
 
-          <div className="mt-4 flex flex-col gap-1.5 text-[13px] font-medium text-[#2563EB]">
-            <Link
-              href="/sso"
-              className="w-fit hover:text-[#1D4ED8] hover:underline"
-            >
-              Use SSO
-            </Link>
-            <Link
-              href="/forgot-password"
-              className="w-fit hover:text-[#1D4ED8] hover:underline"
-            >
-              Forgot password
-            </Link>
-            <Link
-              href="/register"
-              className="w-fit hover:text-[#1D4ED8] hover:underline"
-            >
-              Create an account
-            </Link>
+          <div className="pt-1">
+            <Button type="submit" variant="primary" size="md" loading={loading}>
+              Sign in
+            </Button>
           </div>
+        </form>
+
+        <div className="mt-4 flex flex-col gap-1.5 text-[13px] font-medium text-[#2563EB]">
+          <Link href="/sso" className="w-fit hover:text-[#1D4ED8] hover:underline">
+            Use SSO
+          </Link>
+          <Link href="/forgot-password" className="w-fit hover:text-[#1D4ED8] hover:underline">
+            Forgot password
+          </Link>
+          <Link href="/register" className="w-fit hover:text-[#1D4ED8] hover:underline">
+            Create an account
+          </Link>
+        </div>
       </div>
     </AccountAccessShell>
   );

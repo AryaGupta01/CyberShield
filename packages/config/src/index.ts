@@ -2,12 +2,10 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-const booleanFromString = z
-  .union([z.boolean(), z.string()])
-  .transform((value) => {
-    if (typeof value === 'boolean') return value;
-    return value.toLowerCase() === 'true' || value === '1';
-  });
+const booleanFromString = z.union([z.boolean(), z.string()]).transform((value) => {
+  if (typeof value === 'boolean') return value;
+  return value.toLowerCase() === 'true' || value === '1';
+});
 
 export const baseEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'staging', 'production']).default('development'),
@@ -101,7 +99,8 @@ export const apiEnvSchema = baseEnvSchema
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ['SMTP_PASSWORD'],
-            message: 'SMTP_USER and SMTP_PASSWORD are required in production when FEATURE_EMAIL_ENABLED=true',
+            message:
+              'SMTP_USER and SMTP_PASSWORD are required in production when FEATURE_EMAIL_ENABLED=true',
           });
         }
       }
@@ -202,4 +201,3 @@ export function parseCorsOrigins(raw: string): string[] {
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0);
 }
-

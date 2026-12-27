@@ -1,9 +1,11 @@
 # Security Policy
 
 ## Reporting a Vulnerability
+
 Do **not** open public issues for suspected security vulnerabilities. Report vulnerabilities privately to the CyberShield security team with reproduction steps, affected component, and potential impact.
 
 ## Baseline Security Controls (Phase 0)
+
 - Argon2id password hashing (OWASP parameters)
 - Short-lived JWT access tokens kept in memory (never `localStorage`)
 - HttpOnly, SameSite refresh cookies with SHA-256 hashing at rest, rotation, and reuse detection
@@ -14,5 +16,5 @@ Do **not** open public issues for suspected security vulnerabilities. Report vul
 - Append-oriented audit logging for authentication, membership, and organization actions
 
 ## High-Impact Automation Policy
-All destructive or high-impact response actions (account suspension, endpoint isolation, firewall blocks) remain **disabled** until scoped authorization, human approval workflows, dry-run previews, expiry, and recovery plans are implemented.
 
+All destructive or high-impact response actions (account suspension, endpoint isolation, firewall blocks) remain **disabled** until scoped authorization, human approval workflows, dry-run previews, expiry, and recovery plans are implemented.

@@ -10,12 +10,7 @@ import { asyncHandler } from '../../lib/async-handler';
 import { sendSuccess } from '../../lib/response';
 import { requirePermissions, requireTenantContext } from '../../middleware/auth';
 import { validateBody, validateQuery } from '../../middleware/validate';
-import {
-  createIncident,
-  getIncidentById,
-  listIncidents,
-  updateIncident,
-} from './incident.service';
+import { createIncident, getIncidentById, listIncidents, updateIncident } from './incident.service';
 
 function extractMeta(req: Request) {
   return {
@@ -66,10 +61,7 @@ export function createIncidentRouter(requireAuth: RequestHandler): Router {
     requireTenantContext,
     requirePermissions(PERMISSIONS.ALERTS_READ),
     asyncHandler(async (req, res) => {
-      const item = await getIncidentById(
-        req.tenant!.organizationId,
-        String(req.params.incidentId),
-      );
+      const item = await getIncidentById(req.tenant!.organizationId, String(req.params.incidentId));
       sendSuccess(res, item);
     }),
   );

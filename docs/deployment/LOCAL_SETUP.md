@@ -1,11 +1,13 @@
 # Local Setup Guide
 
 ## Prerequisites
+
 - Node.js `>= 22.0.0` (verified on `v24.12.0`)
 - pnpm `>= 9.0.0` (verified on `11.20.0`)
 - Docker & Docker Compose (verified on Docker `29.10.2` / Compose `v5.8.1`)
 
 ## Setup Steps
+
 1. Copy `.env.example` to `.env`:
    ```bash
    cp .env.example .env
@@ -18,7 +20,7 @@
    ```bash
    pnpm infra:up
    ```
-   *(Optional profiles: `pnpm infra:up:all` starts OpenSearch, Dashboards, MinIO, Prometheus, Grafana, and OTel Collector.)*
+   _(Optional profiles: `pnpm infra:up:all` starts OpenSearch, Dashboards, MinIO, Prometheus, Grafana, and OTel Collector.)_
 4. Run database index sync + default roles/permissions:
    ```bash
    pnpm db:migrate
@@ -31,4 +33,3 @@
    ```bash
    pnpm dev
    ```
-

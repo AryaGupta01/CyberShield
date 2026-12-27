@@ -197,10 +197,9 @@ export async function listOrganizationMembers(organizationId: string) {
     organizationId: orgObjectId,
     status: { $ne: 'REMOVED' },
   })
-    .populate<{ userId: { _id: { toString(): string }; email: string; fullName: string; status: string } }>(
-      'userId',
-      'email fullName status',
-    )
+    .populate<{
+      userId: { _id: { toString(): string }; email: string; fullName: string; status: string };
+    }>('userId', 'email fullName status')
     .lean();
 
   return members.map((m) => ({
@@ -260,4 +259,3 @@ export async function inviteMember(
     expiresAt: invitation.expiresAt,
   };
 }
-

@@ -153,4 +153,3 @@ export function createAuthController(env: ApiEnv, authService: AuthService) {
     },
   };
 }
-

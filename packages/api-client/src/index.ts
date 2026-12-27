@@ -61,7 +61,10 @@ export interface ApiResultWithMeta<T> {
 export function createApiClient(config: ApiClientConfig) {
   const normalizedBase = config.baseUrl.replace(/\/+$/, '');
 
-  async function requestRaw<T>(path: string, options: RequestOptions = {}): Promise<ApiResultWithMeta<T>> {
+  async function requestRaw<T>(
+    path: string,
+    options: RequestOptions = {},
+  ): Promise<ApiResultWithMeta<T>> {
     const headers: Record<string, string> = {
       Accept: 'application/json',
       ...options.headers,
@@ -97,14 +100,12 @@ export function createApiClient(config: ApiClientConfig) {
       signal: options.signal,
     });
 
-    const json = (await response.json().catch(() => null)) as
-      | {
-          success?: boolean;
-          data?: T;
-          error?: { code?: string; message?: string; details?: ApiErrorDetail[] };
-          meta?: { requestId?: string; pagination?: PaginationMeta };
-        }
-      | null;
+    const json = (await response.json().catch(() => null)) as {
+      success?: boolean;
+      data?: T;
+      error?: { code?: string; message?: string; details?: ApiErrorDetail[] };
+      meta?: { requestId?: string; pagination?: PaginationMeta };
+    } | null;
 
     if (!response.ok || !json || json.success === false) {
       if (response.status === 401) {
@@ -141,4 +142,3 @@ export function createApiClient(config: ApiClientConfig) {
 }
 
 export type CyberShieldApiClient = ReturnType<typeof createApiClient>;
-

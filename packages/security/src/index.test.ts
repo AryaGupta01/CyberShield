@@ -64,4 +64,3 @@ describe('security utilities', () => {
     expect(validateOutboundUrl('https://hooks.slack.com/services/T/B/X').allowed).toBe(true);
   });
 });
-

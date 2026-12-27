@@ -55,13 +55,7 @@ export function SeverityBadge({ severity, className }: { severity: Severity; cla
   );
 }
 
-export function StatusBadge({
-  status,
-  className,
-}: {
-  status: string;
-  className?: string;
-}) {
+export function StatusBadge({ status, className }: { status: string; className?: string }) {
   const normalized = status.toUpperCase();
   const variant: BadgeVariant =
     normalized === 'ACTIVE' ||
@@ -91,7 +85,13 @@ export function StatusBadge({
   );
 }
 
-export function LiveIndicator({ label = 'Live', className }: { label?: string; className?: string }) {
+export function LiveIndicator({
+  label = 'Live',
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -104,4 +104,3 @@ export function LiveIndicator({ label = 'Live', className }: { label?: string; c
     </span>
   );
 }
-

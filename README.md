@@ -5,6 +5,7 @@
 CyberShield is a multi-tenant Enterprise Security Intelligence Platform architected as a modular monolith API (`apps/api`), independently deployable background workers (`apps/workers`), and a Next.js App Router frontend (`apps/web`) inside a Turborepo + pnpm monorepo.
 
 ## Phase 0 Status
+
 This repository contains the **Phase 0 — Production-Oriented Software Foundation**. Full product modules (SIEM, SOAR, Detection Engine, Threat Intelligence, Forensics, Compliance, AI Copilot, Exposure) are intentionally scoped for subsequent phases.
 
 ## Quick Start
@@ -30,6 +31,7 @@ pnpm dev
 ```
 
 ## Service URLs (Local Development)
+
 - **Web App:** `http://localhost:3000`
 - **UI Primitives Preview (dev-only):** `http://localhost:3000/dev/components`
 - **API Base:** `http://localhost:4000/api/v1`
@@ -39,6 +41,7 @@ pnpm dev
 - **Optional Profiles:** `pnpm infra:up:all` (OpenSearch `9200`, Dashboards `5601`, MinIO `9000/9001`, Prometheus `9090`, Grafana `3001`, OTel `4317/4318`)
 
 ## Common Scripts
+
 - `pnpm build` — Build all packages and apps
 - `pnpm typecheck` — TypeScript strict type checking
 - `pnpm lint` — ESLint checks
@@ -48,4 +51,3 @@ pnpm dev
 - `pnpm test:e2e` — Playwright end-to-end tests
 - `pnpm infra:up` / `pnpm infra:down` — Manage local Docker Compose services
 - `pnpm db:migrate` / `pnpm db:seed` — Database indexes, roles/permissions, and dev seed
-

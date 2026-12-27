@@ -5,6 +5,7 @@
 - **PRD Source:** [CyberShield_PRD.docx](../../CyberShield_PRD.docx) (v1.0, December 2026)
 
 ## Verified Quality Gates
+
 - **Typecheck (`pnpm typecheck`):** **`26 / 26` tasks PASSED (`0` errors)**
 - **Lint (`pnpm lint`):** **`23 / 23` tasks PASSED (`0` errors, `0` warnings)**
 - **Automated Tests:** **`29 / 29` PASSED (`0` failures)**
@@ -20,6 +21,7 @@
 - **Docker Compose Config:** `docker compose config -q` PASSED
 
 ## Explicitly Unverified (Requires Live Services / Manual Review)
+
 - Playwright E2E browser execution (`apps/web/e2e/foundation.spec.ts`)
 - Live Mailpit SMTP email delivery test
 - Production Docker image builds (`docker build` for `web`/`api`/`workers`)

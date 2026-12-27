@@ -2,7 +2,15 @@
 
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { Badge, DataTable, EmptyState, ErrorState, LoadingState, PageHeader, type DataTableColumn } from '@cybershield/ui';
+import {
+  Badge,
+  DataTable,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PageHeader,
+  type DataTableColumn,
+} from '@cybershield/ui';
 import { apiClient } from '@/services/api';
 import { useAuthStore } from '@/stores/auth-store';
 
@@ -35,17 +43,55 @@ export default function AnomalyDetectionPage() {
     queryFn: () => apiClient.get<AnomalyResponse>('/analytics/anomalies'),
   });
 
-  if (!token || !org) return <EmptyState title="Sign in required" description="Sign in to view statistical anomaly baselines." action={<Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">Sign in</Link>} />;
+  if (!token || !org)
+    return (
+      <EmptyState
+        title="Sign in required"
+        description="Sign in to view statistical anomaly baselines."
+        action={
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
+            Sign in
+          </Link>
+        }
+      />
+    );
   if (q.isLoading) return <LoadingState label="Computing 7-day statistical baseline..." />;
-  if (q.error || !q.data) return <ErrorState title="Unable to load anomalies" description={q.error instanceof Error ? q.error.message : 'Request failed'} />;
+  if (q.error || !q.data)
+    return (
+      <ErrorState
+        title="Unable to load anomalies"
+        description={q.error instanceof Error ? q.error.message : 'Request failed'}
+      />
+    );
 
   const { baseline, buckets } = q.data;
   const cols: DataTableColumn<AnomalyBucket>[] = [
-    { key: 'bucket', header: 'Hour Bucket (UTC)', className: 'font-mono text-xs text-[#475569]', render: (r) => r.bucket },
+    {
+      key: 'bucket',
+      header: 'Hour Bucket (UTC)',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => r.bucket,
+    },
     { key: 'count', header: 'Events', className: 'font-mono text-xs', render: (r) => r.eventCount },
     { key: 'z', header: 'Z-Score', className: 'font-mono text-xs', render: (r) => `${r.zScore}σ` },
-    { key: 'flag', header: 'Classification', render: (r) => <Badge variant={r.isAnomaly ? 'warning' : 'muted'}>{r.isAnomaly ? 'Statistical Outlier' : 'Normal'}</Badge> },
-    { key: 'exp', header: 'Explanation', className: 'text-xs text-[#475569]', render: (r) => r.explanation },
+    {
+      key: 'flag',
+      header: 'Classification',
+      render: (r) => (
+        <Badge variant={r.isAnomaly ? 'warning' : 'muted'}>
+          {r.isAnomaly ? 'Statistical Outlier' : 'Normal'}
+        </Badge>
+      ),
+    },
+    {
+      key: 'exp',
+      header: 'Explanation',
+      className: 'text-xs text-[#475569]',
+      render: (r) => r.explanation,
+    },
   ];
 
   return (
@@ -56,12 +102,33 @@ export default function AnomalyDetectionPage() {
         description={`Method: ${baseline.method}. Highlights statistical volume outliers — NOT guaranteed attack verdicts.`}
       />
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4"><div className="text-xs text-[#64748B]">Mean / Hour</div><div className="mt-1 font-mono text-2xl font-semibold">{baseline.meanPerHour}</div></div>
-        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4"><div className="text-xs text-[#64748B]">Std Deviation</div><div className="mt-1 font-mono text-2xl font-semibold">{baseline.stdDev}</div></div>
-        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4"><div className="text-xs text-[#64748B]">Buckets Analyzed</div><div className="mt-1 font-mono text-2xl font-semibold">{baseline.bucketsAnalyzed}</div></div>
-        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4"><div className="text-xs text-[#64748B]">Outliers Found</div><div className="mt-1 font-mono text-2xl font-semibold text-[#C2410C]">{baseline.anomalyCount}</div></div>
+        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
+          <div className="text-xs text-[#64748B]">Mean / Hour</div>
+          <div className="mt-1 font-mono text-2xl font-semibold">{baseline.meanPerHour}</div>
+        </div>
+        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
+          <div className="text-xs text-[#64748B]">Std Deviation</div>
+          <div className="mt-1 font-mono text-2xl font-semibold">{baseline.stdDev}</div>
+        </div>
+        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
+          <div className="text-xs text-[#64748B]">Buckets Analyzed</div>
+          <div className="mt-1 font-mono text-2xl font-semibold">{baseline.bucketsAnalyzed}</div>
+        </div>
+        <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
+          <div className="text-xs text-[#64748B]">Outliers Found</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-[#C2410C]">
+            {baseline.anomalyCount}
+          </div>
+        </div>
       </section>
-      <DataTable columns={cols} data={buckets} rowKey={(r) => r.bucket} density="compact" emptyTitle="No hourly event data yet" emptyDescription="Ingest events across multiple hours to establish a statistical baseline." />
+      <DataTable
+        columns={cols}
+        data={buckets}
+        rowKey={(r) => r.bucket}
+        density="compact"
+        emptyTitle="No hourly event data yet"
+        emptyDescription="Ingest events across multiple hours to establish a statistical baseline."
+      />
     </div>
   );
 }

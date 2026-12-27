@@ -30,9 +30,7 @@ export function AccountAccessShell({ children }: AccountAccessShellProps) {
         </Link>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
-        {children}
-      </main>
+      <main className="flex flex-1 items-center justify-center px-4 py-10">{children}</main>
 
       <footer className="flex h-[61px] shrink-0 items-center justify-center border-t border-[#E2E8F0] bg-white px-4 text-center text-xs text-[#64748B]">
         Collect. Detect. Investigate. Protect. &nbsp;·&nbsp; Security Intelligence Platform

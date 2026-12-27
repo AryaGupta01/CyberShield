@@ -433,7 +433,12 @@ const outboxEventSchema = new Schema<IOutboxEvent>(
     correlationId: { type: String, required: true },
     actorId: { type: String, default: null },
     payload: { type: Schema.Types.Mixed, required: true, default: {} },
-    status: { type: String, enum: ['PENDING', 'PUBLISHED', 'FAILED'], default: 'PENDING', required: true },
+    status: {
+      type: String,
+      enum: ['PENDING', 'PUBLISHED', 'FAILED'],
+      default: 'PENDING',
+      required: true,
+    },
     attempts: { type: Number, default: 0, required: true },
     lastError: { type: String, default: null },
     publishedAt: { type: Date, default: null },
@@ -477,13 +482,7 @@ export const OutboxEventModel: Model<IOutboxEvent> =
 // --- 14. Incident (Case Management — INC-01) ---
 export type IncidentSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
 export type IncidentStatus =
-  | 'OPEN'
-  | 'TRIAGE'
-  | 'INVESTIGATING'
-  | 'CONTAINED'
-  | 'ERADICATED'
-  | 'RECOVERED'
-  | 'CLOSED';
+  'OPEN' | 'TRIAGE' | 'INVESTIGATING' | 'CONTAINED' | 'ERADICATED' | 'RECOVERED' | 'CLOSED';
 
 export interface IIncident extends Document {
   _id: Types.ObjectId;
@@ -612,7 +611,12 @@ const securityEventSchema = new Schema<ISecurityEvent>(
     eventId: { type: String, required: true, trim: true },
     category: { type: String, required: true, default: 'application' },
     action: { type: String, required: true, trim: true },
-    outcome: { type: String, enum: ['SUCCESS', 'FAILURE', 'UNKNOWN'], default: 'SUCCESS', required: true },
+    outcome: {
+      type: String,
+      enum: ['SUCCESS', 'FAILURE', 'UNKNOWN'],
+      default: 'SUCCESS',
+      required: true,
+    },
     severity: {
       type: String,
       enum: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'],
@@ -717,7 +721,12 @@ const detectionRuleSchema = new Schema<IDetectionRule>(
       default: 'MEDIUM',
       required: true,
     },
-    status: { type: String, enum: ['DRAFT', 'ENABLED', 'DISABLED'], default: 'DRAFT', required: true },
+    status: {
+      type: String,
+      enum: ['DRAFT', 'ENABLED', 'DISABLED'],
+      default: 'DRAFT',
+      required: true,
+    },
     conditionField: { type: String, required: true, default: 'action' },
     conditionOperator: {
       type: String,
@@ -857,10 +866,20 @@ const vulnerabilitySchema = new Schema<IVulnerability>(
     organizationId: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
     cveId: { type: String, required: true, trim: true },
     title: { type: String, required: true, trim: true },
-    severity: { type: String, enum: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'], default: 'HIGH', required: true },
+    severity: {
+      type: String,
+      enum: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'],
+      default: 'HIGH',
+      required: true,
+    },
     assetHostname: { type: String, default: '' },
     cvssScore: { type: Number, default: 7.0, min: 0, max: 10 },
-    status: { type: String, enum: ['OPEN', 'IN_PROGRESS', 'MITIGATED', 'ACCEPTED_RISK', 'CLOSED'], default: 'OPEN', required: true },
+    status: {
+      type: String,
+      enum: ['OPEN', 'IN_PROGRESS', 'MITIGATED', 'ACCEPTED_RISK', 'CLOSED'],
+      default: 'OPEN',
+      required: true,
+    },
   },
   { timestamps: true, versionKey: '__v' },
 );
@@ -888,7 +907,12 @@ const playbookSchema = new Schema<IPlaybook>(
     description: { type: String, default: '' },
     trigger: { type: String, default: 'MANUAL', required: true },
     actionType: { type: String, default: 'NOTIFY', required: true },
-    mode: { type: String, enum: ['DRY_RUN', 'APPROVAL_REQUIRED'], default: 'DRY_RUN', required: true },
+    mode: {
+      type: String,
+      enum: ['DRY_RUN', 'APPROVAL_REQUIRED'],
+      default: 'DRY_RUN',
+      required: true,
+    },
     enabled: { type: Boolean, default: true, required: true },
     runCount: { type: Number, default: 0, required: true },
   },
@@ -947,7 +971,12 @@ const approvalRequestSchema = new Schema<IApprovalRequest>(
     actionType: { type: String, required: true },
     targetScope: { type: String, required: true },
     reason: { type: String, required: true },
-    status: { type: String, enum: ['PENDING', 'APPROVED', 'DENIED'], default: 'PENDING', required: true },
+    status: {
+      type: String,
+      enum: ['PENDING', 'APPROVED', 'DENIED'],
+      default: 'PENDING',
+      required: true,
+    },
     requestedBy: { type: String, required: true },
     decidedBy: { type: String, default: null },
     decisionNote: { type: String, default: '' },
@@ -1034,24 +1063,30 @@ const complianceControlSchema = new Schema<IComplianceControl>(
   },
   { timestamps: { createdAt: false, updatedAt: true }, versionKey: '__v' },
 );
-complianceControlSchema.index({ organizationId: 1, framework: 1, controlCode: 1 }, { unique: true });
+complianceControlSchema.index(
+  { organizationId: 1, framework: 1, controlCode: 1 },
+  { unique: true },
+);
 
 export const AssetModel: Model<IAsset> =
   mongoose.models.Asset ?? mongoose.model<IAsset>('Asset', assetSchema);
 export const VulnerabilityModel: Model<IVulnerability> =
-  mongoose.models.Vulnerability ?? mongoose.model<IVulnerability>('Vulnerability', vulnerabilitySchema);
+  mongoose.models.Vulnerability ??
+  mongoose.model<IVulnerability>('Vulnerability', vulnerabilitySchema);
 export const PlaybookModel: Model<IPlaybook> =
   mongoose.models.Playbook ?? mongoose.model<IPlaybook>('Playbook', playbookSchema);
 export const PlaybookRunModel: Model<IPlaybookRun> =
   mongoose.models.PlaybookRun ?? mongoose.model<IPlaybookRun>('PlaybookRun', playbookRunSchema);
 export const ApprovalRequestModel: Model<IApprovalRequest> =
-  mongoose.models.ApprovalRequest ?? mongoose.model<IApprovalRequest>('ApprovalRequest', approvalRequestSchema);
+  mongoose.models.ApprovalRequest ??
+  mongoose.model<IApprovalRequest>('ApprovalRequest', approvalRequestSchema);
 export const IntegrationModel: Model<IIntegration> =
   mongoose.models.Integration ?? mongoose.model<IIntegration>('Integration', integrationSchema);
 export const ReportModel: Model<IReport> =
   mongoose.models.Report ?? mongoose.model<IReport>('Report', reportSchema);
 export const ComplianceControlModel: Model<IComplianceControl> =
-  mongoose.models.ComplianceControl ?? mongoose.model<IComplianceControl>('ComplianceControl', complianceControlSchema);
+  mongoose.models.ComplianceControl ??
+  mongoose.model<IComplianceControl>('ComplianceControl', complianceControlSchema);
 
 // --- 29. ReplayRun (DET-02 — Detection Replay Lab) ---
 export interface IReplayRunCondition {
@@ -1143,4 +1178,3 @@ replayRunSchema.index({ organizationId: 1, ruleId: 1 });
 
 export const ReplayRunModel: Model<IReplayRun> =
   mongoose.models.ReplayRun ?? mongoose.model<IReplayRun>('ReplayRun', replayRunSchema);
-

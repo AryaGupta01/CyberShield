@@ -46,7 +46,9 @@ export default function ForgotPasswordPage() {
 
         {submitted ? (
           <div className="mt-5 flex flex-col gap-3 rounded-[6px] border border-[#BBF7D0] bg-[#F0FDF4] p-4">
-            <Badge variant="success" className="w-fit">Instructions sent</Badge>
+            <Badge variant="success" className="w-fit">
+              Instructions sent
+            </Badge>
             <p className="text-xs text-[#166534]">
               If an account matches <strong>{email}</strong>, password reset instructions have been
               sent (check Mailpit on port 8025 locally).

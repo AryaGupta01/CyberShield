@@ -57,4 +57,3 @@ export async function supportsTransactions(): Promise<boolean> {
     return false;
   }
 }
-

@@ -71,11 +71,7 @@ export async function listOrganizationAuditLogs(organizationId: string, query: A
   const skip = (query.page - 1) * query.limit;
 
   const [items, total] = await Promise.all([
-    AuditLogModel.find(filter)
-      .sort({ occurredAt: sortDir })
-      .skip(skip)
-      .limit(query.limit)
-      .lean(),
+    AuditLogModel.find(filter).sort({ occurredAt: sortDir }).skip(skip).limit(query.limit).lean(),
     AuditLogModel.countDocuments(filter),
   ]);
 
@@ -102,4 +98,3 @@ export async function listOrganizationAuditLogs(organizationId: string, query: A
     },
   };
 }
-

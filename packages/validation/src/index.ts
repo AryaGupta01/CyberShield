@@ -22,7 +22,10 @@ export const slugSchema = z
   .toLowerCase()
   .min(2, 'Slug must be at least 2 characters')
   .max(64, 'Slug must not exceed 64 characters')
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must contain only lowercase letters, numbers, and hyphens');
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    'Slug must contain only lowercase letters, numbers, and hyphens',
+  );
 
 export const registerRequestSchema = z.object({
   email: emailSchema,
@@ -247,7 +250,9 @@ export const createIocSchema = z.object({
 export const createAssetSchema = z.object({
   hostname: z.string().trim().min(2).max(150),
   ipAddress: z.string().trim().max(64).optional().default(''),
-  type: z.enum(['SERVER', 'WORKSTATION', 'CONTAINER', 'CLOUD_SERVICE', 'NETWORK_DEVICE']).default('SERVER'),
+  type: z
+    .enum(['SERVER', 'WORKSTATION', 'CONTAINER', 'CLOUD_SERVICE', 'NETWORK_DEVICE'])
+    .default('SERVER'),
   environment: z.enum(['PROD', 'STAGING', 'DEV']).default('PROD'),
   criticality: z.enum(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']).default('MEDIUM'),
   owner: z.string().trim().max(100).optional().default(''),
@@ -271,7 +276,9 @@ export const createPlaybookSchema = z.object({
   name: z.string().trim().min(3).max(150),
   description: z.string().trim().max(1000).optional().default(''),
   trigger: z.enum(['MANUAL', 'ALERT_CREATED', 'INCIDENT_CREATED']).default('MANUAL'),
-  actionType: z.enum(['NOTIFY', 'CREATE_TICKET', 'ENRICH_IOC', 'CONTAINMENT_APPROVAL']).default('NOTIFY'),
+  actionType: z
+    .enum(['NOTIFY', 'CREATE_TICKET', 'ENRICH_IOC', 'CONTAINMENT_APPROVAL'])
+    .default('NOTIFY'),
   mode: z.enum(['DRY_RUN', 'APPROVAL_REQUIRED']).default('DRY_RUN'),
 });
 
@@ -297,7 +304,9 @@ export const createIntegrationSchema = z.object({
 // --- Reports (RPT-01) ---
 export const createReportSchema = z.object({
   title: z.string().trim().min(3).max(150),
-  type: z.enum(['EXECUTIVE_SUMMARY', 'SOC_OPERATIONS', 'COMPLIANCE_SNAPSHOT']).default('SOC_OPERATIONS'),
+  type: z
+    .enum(['EXECUTIVE_SUMMARY', 'SOC_OPERATIONS', 'COMPLIANCE_SNAPSHOT'])
+    .default('SOC_OPERATIONS'),
 });
 
 // --- Compliance Controls (GOV-01) ---
@@ -306,7 +315,9 @@ export const createControlSchema = z.object({
   controlCode: z.string().trim().min(2).max(40),
   title: z.string().trim().min(3).max(200),
   owner: z.string().trim().max(100).optional().default(''),
-  status: z.enum(['NOT_ASSESSED', 'IN_PROGRESS', 'IMPLEMENTED', 'EXCEPTION']).default('NOT_ASSESSED'),
+  status: z
+    .enum(['NOT_ASSESSED', 'IN_PROGRESS', 'IMPLEMENTED', 'EXCEPTION'])
+    .default('NOT_ASSESSED'),
 });
 
 export const updateControlSchema = z.object({
@@ -351,4 +362,3 @@ export type AlertQuery = z.infer<typeof alertQuerySchema>;
 export type CreateRuleRequest = z.infer<typeof createRuleSchema>;
 export type UpdateRuleRequest = z.infer<typeof updateRuleSchema>;
 export type RuleQuery = z.infer<typeof ruleQuerySchema>;
-

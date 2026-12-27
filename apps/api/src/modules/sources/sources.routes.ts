@@ -121,7 +121,11 @@ export function createSourcesRouter(requireAuth: RequestHandler): Router {
         ...meta(req),
       });
 
-      sendSuccess(res, { id: updated._id.toString(), keyPrefix: generated.prefix, apiKey: generated.rawKey });
+      sendSuccess(res, {
+        id: updated._id.toString(),
+        keyPrefix: generated.prefix,
+        apiKey: generated.rawKey,
+      });
     }),
   );
 

@@ -366,7 +366,12 @@ export function createAuthService(env: ApiEnv, mailer: MailService) {
       };
     },
 
-    async logout(sessionId: string, userId: string, organizationId: string | null, meta: RequestMeta) {
+    async logout(
+      sessionId: string,
+      userId: string,
+      organizationId: string | null,
+      meta: RequestMeta,
+    ) {
       await SessionModel.updateOne(
         { _id: sessionId, userId },
         { $set: { revokedAt: new Date(), revokedReason: 'user_logout' } },
@@ -466,10 +471,14 @@ export function createAuthService(env: ApiEnv, mailer: MailService) {
         userId: user._id,
         status: 'ACTIVE',
       })
-        .populate<{ organizationId: { _id: { toString(): string }; name: string; slug: string; status: string } }>(
-          'organizationId',
-          'name slug status',
-        )
+        .populate<{
+          organizationId: {
+            _id: { toString(): string };
+            name: string;
+            slug: string;
+            status: string;
+          };
+        }>('organizationId', 'name slug status')
         .lean();
 
       const orgs = memberships
@@ -484,8 +493,8 @@ export function createAuthService(env: ApiEnv, mailer: MailService) {
         }));
 
       const activeOrg = activeOrganizationId
-        ? orgs.find((o) => o.id === activeOrganizationId) ?? null
-        : orgs[0] ?? null;
+        ? (orgs.find((o) => o.id === activeOrganizationId) ?? null)
+        : (orgs[0] ?? null);
 
       return {
         user: {
@@ -573,4 +582,3 @@ export function createAuthService(env: ApiEnv, mailer: MailService) {
 }
 
 export type AuthService = ReturnType<typeof createAuthService>;
-

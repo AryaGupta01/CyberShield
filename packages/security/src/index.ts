@@ -173,8 +173,10 @@ export function validateOutboundUrl(rawUrl: string): { allowed: boolean; reason?
     return { allowed: false, reason: 'Only HTTP and HTTPS protocols are permitted' };
   }
   if (isPrivateOrBlockedHostname(parsed.hostname)) {
-    return { allowed: false, reason: 'Target host resolves to a restricted private or local network' };
+    return {
+      allowed: false,
+      reason: 'Target host resolves to a restricted private or local network',
+    };
   }
   return { allowed: true };
 }
-

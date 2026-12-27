@@ -31,16 +31,48 @@ export default function ExecutiveDashboardPage() {
     queryFn: () => apiClient.get<ExecutiveResponse>('/analytics/executive'),
   });
 
-  if (!token || !org) return <EmptyState title="Sign in required" description="Sign in to view executive security metrics." action={<Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">Sign in</Link>} />;
+  if (!token || !org)
+    return (
+      <EmptyState
+        title="Sign in required"
+        description="Sign in to view executive security metrics."
+        action={
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
+            Sign in
+          </Link>
+        }
+      />
+    );
   if (q.isLoading) return <LoadingState label="Aggregating executive posture..." />;
-  if (q.error || !q.data) return <ErrorState title="Unable to load executive summary" description={q.error instanceof Error ? q.error.message : 'Request failed'} />;
+  if (q.error || !q.data)
+    return (
+      <ErrorState
+        title="Unable to load executive summary"
+        description={q.error instanceof Error ? q.error.message : 'Request failed'}
+      />
+    );
 
   const m = q.data.metrics;
   const cards = [
-    { label: 'Incident Closure Rate', value: m.closureRatePercent === null ? 'No data' : `${m.closureRatePercent}%`, sub: `${m.closedIncidents}/${m.totalIncidents} closed` },
-    { label: 'Control Implementation', value: m.controlCoveragePercent === null ? 'No data' : `${m.controlCoveragePercent}%`, sub: `${m.implementedControls}/${m.totalControls} controls` },
+    {
+      label: 'Incident Closure Rate',
+      value: m.closureRatePercent === null ? 'No data' : `${m.closureRatePercent}%`,
+      sub: `${m.closedIncidents}/${m.totalIncidents} closed`,
+    },
+    {
+      label: 'Control Implementation',
+      value: m.controlCoveragePercent === null ? 'No data' : `${m.controlCoveragePercent}%`,
+      sub: `${m.implementedControls}/${m.totalControls} controls`,
+    },
     { label: 'Open Alerts', value: String(m.openAlerts), sub: 'Active triage queue' },
-    { label: 'Critical Open CVEs', value: String(m.openCriticalVulnerabilities), sub: 'Authorized findings' },
+    {
+      label: 'Critical Open CVEs',
+      value: String(m.openCriticalVulnerabilities),
+      sub: 'Authorized findings',
+    },
     { label: 'Active Sources', value: String(m.activeSources), sub: 'Connected telemetry' },
     { label: 'Total Events Ingested', value: String(m.totalEvents), sub: 'Stored in MongoDB' },
   ];
@@ -52,7 +84,10 @@ export default function ExecutiveDashboardPage() {
         title="Executive Dashboard"
         description={`Live leadership summary for ${org.name}. Missing denominators display "No data" rather than misleading zeros.`}
         actions={
-          <Link href="/governance/reports" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white hover:bg-[#1D4ED8]">
+          <Link
+            href="/governance/reports"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white hover:bg-[#1D4ED8]"
+          >
             Snapshot Reports
           </Link>
         }

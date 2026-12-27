@@ -106,4 +106,3 @@ export function createOrganizationRouter(requireAuth: RequestHandler): Router {
 
   return router;
 }
-

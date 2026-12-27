@@ -41,4 +41,3 @@ export const provisionalTokens = {
     defaultRowPx: 44,
   },
 } as const;
-

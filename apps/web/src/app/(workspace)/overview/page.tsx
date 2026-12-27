@@ -59,7 +59,10 @@ export default function OverviewPage() {
         title="Sign in required"
         description="Sign in to view live security metrics for your organization."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -87,14 +90,24 @@ export default function OverviewPage() {
   ];
 
   const alertCols: DataTableColumn<OverviewResponse['recentAlerts'][number]>[] = [
-    { key: 'code', header: 'ID', className: 'font-mono text-xs text-[#475569]', render: (r) => r.alertCode },
+    {
+      key: 'code',
+      header: 'ID',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => r.alertCode,
+    },
     { key: 'title', header: 'Title', className: 'font-medium', render: (r) => r.title },
     { key: 'sev', header: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
   ];
 
   const incCols: DataTableColumn<OverviewResponse['recentIncidents'][number]>[] = [
-    { key: 'code', header: 'ID', className: 'font-mono text-xs text-[#475569]', render: (r) => r.incidentCode },
+    {
+      key: 'code',
+      header: 'ID',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => r.incidentCode,
+    },
     { key: 'title', header: 'Title', className: 'font-medium', render: (r) => r.title },
     { key: 'sev', header: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },

@@ -31,8 +31,14 @@ export function createOverviewRouter(requireAuth: RequestHandler): Router {
         recentIncidents,
         severityAgg,
       ] = await Promise.all([
-        AlertModel.countDocuments({ organizationId: orgId, status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] } }),
-        IncidentModel.countDocuments({ organizationId: orgId, status: { $nin: ['CLOSED', 'RECOVERED'] } }),
+        AlertModel.countDocuments({
+          organizationId: orgId,
+          status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] },
+        }),
+        IncidentModel.countDocuments({
+          organizationId: orgId,
+          status: { $nin: ['CLOSED', 'RECOVERED'] },
+        }),
         DataSourceModel.countDocuments({ organizationId: orgId, status: 'ACTIVE' }),
         SecurityEventModel.countDocuments({ organizationId: orgId }),
         DetectionRuleModel.countDocuments({ organizationId: orgId, status: 'ENABLED' }),

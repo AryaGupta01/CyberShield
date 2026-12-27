@@ -4,6 +4,7 @@
 - **Last Updated:** 2026-12-22
 
 ## Verified Results
+
 - `pnpm typecheck`: `26/26` PASSED (`0` errors)
 - `pnpm lint`: `23/23` PASSED (`0` errors)
 - `pnpm test`: `15/15` turbo tasks PASSED (`19/19` unit tests: permissions `5`, validation `3`, config `5`, security `6`)
@@ -18,6 +19,7 @@
 - Deployment docs & GitHub Pages workflow added: `docs-site/index.html`, `.github/workflows/pages.yml`, `docs/deployment/FREE_DEPLOYMENT.md`, `PRODUCTION_DEPLOYMENT.md`, `ENVIRONMENT_VARIABLES.md`, `GITHUB_CICD.md`, `FREE_TIER_LIMITATIONS.md`, `TROUBLESHOOTING.md`.
 
 ## Cloud Deployment Readiness Notes
+
 - `packages/config`: added `DEPLOYMENT_PROFILE` (`development` | `test` | `free-cloud` | `production`), `MONGODB_MAX_POOL_SIZE` / `MONGODB_MIN_POOL_SIZE`, `WORKER_CONCURRENCY`, and conditional optional flags (`FEATURE_OPENSEARCH_ENABLED`, `FEATURE_OBJECT_STORAGE_ENABLED`, `FEATURE_EMAIL_ENABLED`, `FEATURE_BACKGROUND_WORKERS_ENABLED`, `FEATURE_AI_ENABLED`). Disabled optional services require no credentials and attempt no connections.
 - `packages/database`: Atlas M0 auto-TLS (`mongodb+srv://`), configurable pooling, and tenant-scoped `security_event_tenant_text_search` index for free-cloud log search fallback (`X-Search-Backend: mongodb-indexed`).
 - `packages/queue`: Upstash `rediss://` TLS, `decodeURIComponent`, `enableReadyCheck: false` on TLS to save Redis command quota, bounded backoff retries, and `Worker` re-export.
@@ -27,6 +29,7 @@
 - Deployment blueprint updated: `render.yaml` and `docs/deployment/FREE_HOSTING_GUIDE.md`.
 
 ## Key Architecture Notes
+
 - Root `/` silently checks refresh cookie and redirects logged-in users to `/overview`, others to `/login`.
 - Real-time event tail (`/monitor/live`) uses authenticated org-scoped Socket.io rooms (`org:<id>`).
 - Detection Replay Lab (`DET-02`) shares pure deterministic `ruleMatchesEvent()` with live ingestion and NEVER creates live alerts.

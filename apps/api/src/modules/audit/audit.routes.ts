@@ -25,4 +25,3 @@ export function createAuditRouter(requireAuth: RequestHandler): Router {
 
   return router;
 }
-

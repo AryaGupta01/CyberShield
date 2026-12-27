@@ -116,9 +116,7 @@ export function createTimeMachineRouter(requireAuth: RequestHandler): Router {
         });
       }
 
-      timeline.sort(
-        (a, b) => new Date(a.occurredAt).getTime() - new Date(b.occurredAt).getTime(),
-      );
+      timeline.sort((a, b) => new Date(a.occurredAt).getTime() - new Date(b.occurredAt).getTime());
 
       sendSuccess(res, {
         incident: {

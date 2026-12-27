@@ -62,16 +62,36 @@ export default function ApiKeysPage() {
       <EmptyState
         title="Sign in required"
         description="Sign in to manage organization API keys."
-        action={<Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">Sign in</Link>}
+        action={
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
+            Sign in
+          </Link>
+        }
       />
     );
   }
 
   const columns: DataTableColumn<ApiKeyRow>[] = [
     { key: 'name', header: 'Name', className: 'font-medium', render: (r) => r.name },
-    { key: 'prefix', header: 'Prefix', className: 'font-mono text-xs text-[#475569]', render: (r) => `${r.prefix}…` },
-    { key: 'scopes', header: 'Scopes', render: (r) => r.scopes.map((s) => <Badge key={s}>{s}</Badge>) },
-    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.revokedAt ? 'REVOKED' : 'ACTIVE'} /> },
+    {
+      key: 'prefix',
+      header: 'Prefix',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => `${r.prefix}…`,
+    },
+    {
+      key: 'scopes',
+      header: 'Scopes',
+      render: (r) => r.scopes.map((s) => <Badge key={s}>{s}</Badge>),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (r) => <StatusBadge status={r.revokedAt ? 'REVOKED' : 'ACTIVE'} />,
+    },
     {
       key: 'actions',
       header: 'Actions',
@@ -90,7 +110,11 @@ export default function ApiKeysPage() {
         eyebrow="ADMINISTRATION / CREDENTIALS"
         title="API Keys"
         description="Scoped programmatic credentials. Raw keys are displayed once; only SHA-256 hashes are persisted."
-        actions={<Button variant="primary" size="md" onClick={() => setCreateOpen(true)}>Create API key</Button>}
+        actions={
+          <Button variant="primary" size="md" onClick={() => setCreateOpen(true)}>
+            Create API key
+          </Button>
+        }
       />
       <DataTable
         columns={columns}
@@ -109,13 +133,28 @@ export default function ApiKeysPage() {
         title="Create API Key"
         footer={
           <>
-            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>Cancel</Button>
-            <Button variant="primary" size="sm" loading={createMutation.isPending} disabled={name.trim().length < 2} onClick={() => createMutation.mutate()}>Create</Button>
+            <Button variant="outline" size="sm" onClick={() => setCreateOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              loading={createMutation.isPending}
+              disabled={name.trim().length < 2}
+              onClick={() => createMutation.mutate()}
+            >
+              Create
+            </Button>
           </>
         }
       >
         <FormField label="Key Name" htmlFor="ak-name" required>
-          <Input id="ak-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="ci-export-service" />
+          <Input
+            id="ak-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="ci-export-service"
+          />
         </FormField>
       </Dialog>
 
@@ -124,9 +163,15 @@ export default function ApiKeysPage() {
         onClose={() => setRevealedKey(null)}
         title="Copy Your New API Key"
         description="This secret will not be shown again."
-        footer={<Button variant="primary" size="sm" onClick={() => setRevealedKey(null)}>Done</Button>}
+        footer={
+          <Button variant="primary" size="sm" onClick={() => setRevealedKey(null)}>
+            Done
+          </Button>
+        }
       >
-        <code className="block break-all rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs">{revealedKey}</code>
+        <code className="block break-all rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs">
+          {revealedKey}
+        </code>
       </Dialog>
     </div>
   );

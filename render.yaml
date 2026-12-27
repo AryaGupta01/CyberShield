@@ -23,13 +23,13 @@ services:
       - key: MONGODB_DB_NAME
         value: cybershield_prod
       - key: MONGODB_MAX_POOL_SIZE
-        value: "10"
+        value: '10'
       - key: MONGODB_MIN_POOL_SIZE
-        value: "1"
+        value: '1'
       - key: REDIS_URL
         sync: false
       - key: WORKER_CONCURRENCY
-        value: "2"
+        value: '2'
       - key: FRONTEND_URL
         sync: false
       - key: API_URL
@@ -37,9 +37,9 @@ services:
       - key: CORS_ALLOWED_ORIGINS
         sync: false
       - key: COOKIE_DOMAIN
-        value: ""
+        value: ''
       - key: COOKIE_SECURE
-        value: "true"
+        value: 'true'
       - key: COOKIE_SAME_SITE
         value: lax
       - key: JWT_ACCESS_SECRET
@@ -49,29 +49,29 @@ services:
       - key: CSRF_SECRET
         generateValue: true
       - key: METRICS_ENABLED
-        value: "true"
+        value: 'true'
       - key: METRICS_TOKEN
         generateValue: true
       - key: FEATURE_REGISTRATION_ENABLED
-        value: "false"
+        value: 'false'
       - key: FEATURE_REALTIME_EVENTS
-        value: "true"
+        value: 'true'
       - key: FEATURE_OPENSEARCH_ENABLED
-        value: "false"
+        value: 'false'
       - key: FEATURE_OBJECT_STORAGE_ENABLED
-        value: "false"
+        value: 'false'
       - key: FEATURE_EMAIL_ENABLED
-        value: "false"
+        value: 'false'
       - key: FEATURE_BACKGROUND_WORKERS_ENABLED
-        value: "true"
+        value: 'true'
       - key: FEATURE_AI_ENABLED
-        value: "false"
+        value: 'false'
       - key: SMTP_HOST
         value: smtp.resend.com
       - key: SMTP_PORT
-        value: "465"
+        value: '465'
       - key: SMTP_SECURE
-        value: "true"
+        value: 'true'
       - key: SMTP_USER
         value: resend
       - key: SMTP_PASSWORD

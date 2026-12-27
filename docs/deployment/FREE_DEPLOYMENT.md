@@ -1,6 +1,7 @@
 # CyberShield — Free-Tier Cloud Deployment Guide (₹0/month Target)
 
 ## Architecture
+
 - **Source Control & CI/CD:** GitHub (`AryaGupta01/CyberShield`) + GitHub Actions
 - **Frontend:** Vercel Hobby (`apps/web`, provisional `https://cybershield.vercel.app`)
 - **Backend + Inline Worker:** Render Free Web Service (`apps/api`, provisional `https://cybershield-api.onrender.com`)
@@ -11,9 +12,11 @@
 - **Public Docs:** GitHub Pages (`https://aryagupta01.github.io/CyberShield/`)
 
 ## Estimated Monthly Cost
+
 - **₹0 / month** within free-tier quotas (no paid workers, disks, or OpenSearch provisioned).
 
 ## Deployment Steps
+
 1. Push verified code to `AryaGupta01/CyberShield` (never commit `.env`).
 2. Provision **MongoDB Atlas M0** (`cybershield_prod`), allow Render egress (`0.0.0.0/0`), copy SRV URI.
 3. Provision **Upstash Free Redis**, copy `rediss://` TLS URL.

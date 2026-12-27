@@ -4,12 +4,12 @@ Target zero-cost demonstration stack: **Vercel** (`apps/web`) + **Render** (`app
 
 ## Configuration Profiles
 
-| Profile | `NODE_ENV` | `DEPLOYMENT_PROFILE` | Notes |
-| --- | --- | --- | --- |
-| Local Dev | `development` | `development` | Local MongoDB + Redis, `FEATURE_REGISTRATION_ENABLED=true`, optional services off by default |
-| Testing | `test` | `test` | Automated unit/integration tests, SMTP skipped |
-| Free Cloud Demo | `production` | `free-cloud` | Combined API + inline worker, Atlas M0 tuned pool (`10/1`), Upstash TLS Redis, MongoDB log search fallback, registration disabled until SMTP verified |
-| Full Production | `production` | `production` | Separate `@cybershield/workers`, OpenSearch, S3/R2, Resend SMTP enabled |
+| Profile         | `NODE_ENV`    | `DEPLOYMENT_PROFILE` | Notes                                                                                                                                                 |
+| --------------- | ------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local Dev       | `development` | `development`        | Local MongoDB + Redis, `FEATURE_REGISTRATION_ENABLED=true`, optional services off by default                                                          |
+| Testing         | `test`        | `test`               | Automated unit/integration tests, SMTP skipped                                                                                                        |
+| Free Cloud Demo | `production`  | `free-cloud`         | Combined API + inline worker, Atlas M0 tuned pool (`10/1`), Upstash TLS Redis, MongoDB log search fallback, registration disabled until SMTP verified |
+| Full Production | `production`  | `production`         | Separate `@cybershield/workers`, OpenSearch, S3/R2, Resend SMTP enabled                                                                               |
 
 ## Safe Environment Templates
 
@@ -25,15 +25,15 @@ Target zero-cost demonstration stack: **Vercel** (`apps/web`) + **Render** (`app
 
 All optional services fail safely without requiring credentials when disabled:
 
-| Flag | Free-Cloud Default | Effect When `false` |
-| --- | --- | --- |
-| `FEATURE_OPENSEARCH_ENABLED` | `false` | Uses MongoDB tenant-scoped text/regex indexed search (`searchBackend: "mongodb-indexed"`) |
-| `FEATURE_OBJECT_STORAGE_ENABLED` | `false` | No S3/R2 credentials required; no storage connection attempted |
-| `FEATURE_EMAIL_ENABLED` | `false` | No SMTP credentials required; no SMTP connection attempted |
-| `FEATURE_BACKGROUND_WORKERS_ENABLED` | `true` (on Render) | Set `false` when running standalone `@cybershield/workers` |
-| `FEATURE_AI_ENABLED` | `false` | Read-only grounded Copilot only; no external LLM calls |
-| `FEATURE_REGISTRATION_ENABLED` | `false` | Public registration blocked until production SMTP is verified |
-| `FEATURE_REALTIME_EVENTS` | `true` | Authenticated Socket.io gateway enabled |
+| Flag                                 | Free-Cloud Default | Effect When `false`                                                                       |
+| ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------- |
+| `FEATURE_OPENSEARCH_ENABLED`         | `false`            | Uses MongoDB tenant-scoped text/regex indexed search (`searchBackend: "mongodb-indexed"`) |
+| `FEATURE_OBJECT_STORAGE_ENABLED`     | `false`            | No S3/R2 credentials required; no storage connection attempted                            |
+| `FEATURE_EMAIL_ENABLED`              | `false`            | No SMTP credentials required; no SMTP connection attempted                                |
+| `FEATURE_BACKGROUND_WORKERS_ENABLED` | `true` (on Render) | Set `false` when running standalone `@cybershield/workers`                                |
+| `FEATURE_AI_ENABLED`                 | `false`            | Read-only grounded Copilot only; no external LLM calls                                    |
+| `FEATURE_REGISTRATION_ENABLED`       | `false`            | Public registration blocked until production SMTP is verified                             |
+| `FEATURE_REALTIME_EVENTS`            | `true`             | Authenticated Socket.io gateway enabled                                                   |
 
 ---
 
@@ -48,6 +48,7 @@ All optional services fail safely without requiring credentials when disabled:
 ### Exact Render Environment Variables
 
 **Required (Set manually in Render Dashboard — `sync: false`):**
+
 - `MONGODB_URI` — MongoDB Atlas M0 SRV URL (`mongodb+srv://...`)
 - `REDIS_URL` — Upstash Redis TLS URL (`rediss://...`)
 - `FRONTEND_URL` — Your Vercel URL (`https://<app>.vercel.app`)
@@ -55,12 +56,14 @@ All optional services fail safely without requiring credentials when disabled:
 - `CORS_ALLOWED_ORIGINS` — Your Vercel URL (comma-separated if adding custom domain)
 
 **Auto-generated securely by Render (`generateValue: true`):**
+
 - `JWT_ACCESS_SECRET` (min 32 chars)
 - `JWT_REFRESH_SECRET` (min 32 chars)
 - `CSRF_SECRET` (min 32 chars)
 - `METRICS_TOKEN` (min 16 chars)
 
 **Pre-configured in `render.yaml`:**
+
 - `NODE_ENV=production`
 - `DEPLOYMENT_PROFILE=free-cloud`
 - `API_HOST=0.0.0.0`
@@ -83,6 +86,7 @@ All optional services fail safely without requiring credentials when disabled:
 - `FEATURE_AI_ENABLED=false`
 
 **Optional (Only needed when enabling `FEATURE_EMAIL_ENABLED=true` with Resend SMTP):**
+
 - `SMTP_HOST=smtp.resend.com`
 - `SMTP_PORT=465`
 - `SMTP_SECURE=true`
@@ -102,12 +106,12 @@ All optional services fail safely without requiring credentials when disabled:
 
 ### Exact Vercel Environment Variables
 
-| Variable | Value | Classification |
-| --- | --- | --- |
-| `NEXT_PUBLIC_APP_ENV` | `production` | Required |
-| `NEXT_PUBLIC_API_URL` | `/api/v1` | Required (uses same-origin proxy) |
-| `NEXT_PUBLIC_WS_URL` | `https://<your-render-api>.onrender.com` | Required (direct WSS for Socket.io) |
-| `BACKEND_API_ORIGIN` | `https://<your-render-api>.onrender.com` | Required (server-side rewrite target in `next.config.ts`) |
+| Variable              | Value                                    | Classification                                            |
+| --------------------- | ---------------------------------------- | --------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_ENV` | `production`                             | Required                                                  |
+| `NEXT_PUBLIC_API_URL` | `/api/v1`                                | Required (uses same-origin proxy)                         |
+| `NEXT_PUBLIC_WS_URL`  | `https://<your-render-api>.onrender.com` | Required (direct WSS for Socket.io)                       |
+| `BACKEND_API_ORIGIN`  | `https://<your-render-api>.onrender.com` | Required (server-side rewrite target in `next.config.ts`) |
 
 > **Why Same-Origin Proxy?** `next.config.ts` rewrites `/api/v1/*` and `/health/*` to `BACKEND_API_ORIGIN`, making HttpOnly refresh cookies **first-party same-origin** (`SameSite=Lax` works reliably across Safari/Brave/Incognito). Access tokens stay strictly in memory (`useAuthStore`), never in `localStorage`.
 

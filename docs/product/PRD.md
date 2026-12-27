@@ -5,6 +5,7 @@
 - **Scope:** P0 reliable ingestion, tenant isolation, detection, investigation, operational visibility; P1 enterprise integrations, intelligence, automation, exposure; P2 advanced analytics, AI, governance, MSSP.
 
 ## Pilot Success Criteria (Proposed Targets — NOT yet benchmarked)
+
 - 1,000 events/sec sustained per reference deployment
 - p95 ingestion acknowledgement < 250 ms
 - p95 rule detection < 5 s after receipt
@@ -12,6 +13,7 @@
 - Zero cross-tenant access in automated isolation tests
 
 ## Core PRD Modules
+
 - `ING-01..05` Telemetry & Data Platform
 - `DET-01..03` Detection & Correlation
 - `HNT-01` Log Explorer & Hunting
@@ -31,5 +33,5 @@
 - `ADM-01..05` Enterprise SaaS Administration
 
 ## Differentiating Capabilities
-Detection Replay Lab, Security Coverage Digital Twin, Explainable Alert Passport, Incident Time Machine, Detection Debt Radar, Privacy Budget & Safe Response.
 
+Detection Replay Lab, Security Coverage Digital Twin, Explainable Alert Passport, Incident Time Machine, Detection Debt Radar, Privacy Budget & Safe Response.

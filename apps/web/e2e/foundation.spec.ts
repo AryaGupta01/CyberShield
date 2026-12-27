@@ -18,4 +18,3 @@ test.describe('CyberShield Phase 0 Foundation E2E', () => {
     await expect(page.getByText('Design System Preview (Development Only)')).toBeVisible();
   });
 });
-

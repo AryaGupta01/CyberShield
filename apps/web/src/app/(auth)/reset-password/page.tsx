@@ -50,9 +50,7 @@ function ResetPasswordForm() {
       <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-[#0F172A]">
         Reset password
       </h1>
-      <p className="mt-2 text-sm text-[#475569]">
-        Choose a new password for your account.
-      </p>
+      <p className="mt-2 text-sm text-[#475569]">Choose a new password for your account.</p>
 
       {!token ? (
         <div className="mt-5">
@@ -60,7 +58,10 @@ function ResetPasswordForm() {
             title="Missing reset token"
             description="Use the password reset link sent to your email."
             action={
-              <Link href="/forgot-password" className="text-xs font-medium text-[#2563EB] hover:underline">
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-[#2563EB] hover:underline"
+              >
                 Request new link
               </Link>
             }
@@ -68,7 +69,9 @@ function ResetPasswordForm() {
         </div>
       ) : done ? (
         <div className="mt-5 flex flex-col gap-3 rounded-[6px] border border-[#BBF7D0] bg-[#F0FDF4] p-4">
-          <Badge variant="success" className="w-fit">Password updated</Badge>
+          <Badge variant="success" className="w-fit">
+            Password updated
+          </Badge>
           <p className="text-xs text-[#166534]">
             Your password has been reset successfully. Please sign in with your new credentials.
           </p>

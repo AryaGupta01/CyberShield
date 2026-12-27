@@ -48,7 +48,10 @@ export const openApiSpec = {
       post: {
         summary: 'Register a new user account',
         tags: ['Auth'],
-        responses: { '201': { description: 'User created' }, '409': { description: 'Email exists' } },
+        responses: {
+          '201': { description: 'User created' },
+          '409': { description: 'Email exists' },
+        },
       },
     },
     '/auth/verify-email': {
@@ -62,14 +65,20 @@ export const openApiSpec = {
       post: {
         summary: 'Authenticate user and issue access token + HttpOnly refresh cookie',
         tags: ['Auth'],
-        responses: { '200': { description: 'Authenticated' }, '401': { description: 'Invalid credentials' } },
+        responses: {
+          '200': { description: 'Authenticated' },
+          '401': { description: 'Invalid credentials' },
+        },
       },
     },
     '/auth/refresh': {
       post: {
         summary: 'Rotate refresh token and issue new access token',
         tags: ['Auth'],
-        responses: { '200': { description: 'Tokens rotated' }, '401': { description: 'Reuse or invalid token' } },
+        responses: {
+          '200': { description: 'Tokens rotated' },
+          '401': { description: 'Reuse or invalid token' },
+        },
       },
     },
     '/auth/logout': {
@@ -146,14 +155,21 @@ export const openApiSpec = {
         summary: 'Get organization details (tenant-isolated)',
         tags: ['Organizations'],
         security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } }],
-        responses: { '200': { description: 'Organization' }, '403': { description: 'Cross-tenant denied' } },
+        parameters: [
+          { name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } },
+        ],
+        responses: {
+          '200': { description: 'Organization' },
+          '403': { description: 'Cross-tenant denied' },
+        },
       },
       patch: {
         summary: 'Update organization settings',
         tags: ['Organizations'],
         security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } }],
+        parameters: [
+          { name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } },
+        ],
         responses: { '200': { description: 'Updated' } },
       },
     },
@@ -162,7 +178,9 @@ export const openApiSpec = {
         summary: 'List organization members',
         tags: ['Organizations'],
         security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } }],
+        parameters: [
+          { name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } },
+        ],
         responses: { '200': { description: 'Members' } },
       },
     },
@@ -171,7 +189,9 @@ export const openApiSpec = {
         summary: 'Create an organization invitation',
         tags: ['Organizations'],
         security: [{ bearerAuth: [] }],
-        parameters: [{ name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } }],
+        parameters: [
+          { name: 'organizationId', in: 'path', required: true, schema: { type: 'string' } },
+        ],
         responses: { '201': { description: 'Invitation created' } },
       },
     },
@@ -211,4 +231,3 @@ export const openApiSpec = {
     },
   },
 } as const;
-

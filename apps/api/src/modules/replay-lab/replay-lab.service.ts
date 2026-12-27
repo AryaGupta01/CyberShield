@@ -213,9 +213,7 @@ export async function computeDebtRadar(organizationId: string) {
     const replayCount = replayMap.get(id) ?? 0;
     const ageDays = Math.floor((nowMs - new Date(rule.updatedAt).getTime()) / 86_400_000);
     const falsePositiveRate =
-      aStat.totalAlerts > 0
-        ? Math.round((aStat.falsePositives / aStat.totalAlerts) * 100)
-        : 0;
+      aStat.totalAlerts > 0 ? Math.round((aStat.falsePositives / aStat.totalAlerts) * 100) : 0;
 
     let debtScore = 0;
     const factors: string[] = [];

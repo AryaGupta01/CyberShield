@@ -85,7 +85,12 @@ export default function DetectionDebtRadarPage() {
   const { summary, items } = query.data;
 
   const columns: DataTableColumn<DebtRadarItem>[] = [
-    { key: 'code', header: 'Rule ID', className: 'min-w-[92px] font-mono text-xs text-[#475569]', render: (r) => r.ruleCode },
+    {
+      key: 'code',
+      header: 'Rule ID',
+      className: 'min-w-[92px] font-mono text-xs text-[#475569]',
+      render: (r) => r.ruleCode,
+    },
     { key: 'name', header: 'Rule', className: 'font-medium', render: (r) => r.name },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
     {
@@ -95,8 +100,18 @@ export default function DetectionDebtRadarPage() {
       render: (r) => `${r.debtScore}/100`,
     },
     { key: 'priority', header: 'Priority', render: (r) => <SeverityBadge severity={r.priority} /> },
-    { key: 'fp', header: 'FP Rate', className: 'font-mono text-xs', render: (r) => `${r.falsePositiveRate}%` },
-    { key: 'replays', header: 'Replays', className: 'font-mono text-xs', render: (r) => r.replayCount },
+    {
+      key: 'fp',
+      header: 'FP Rate',
+      className: 'font-mono text-xs',
+      render: (r) => `${r.falsePositiveRate}%`,
+    },
+    {
+      key: 'replays',
+      header: 'Replays',
+      className: 'font-mono text-xs',
+      render: (r) => r.replayCount,
+    },
     {
       key: 'factors',
       header: 'Heuristic Factors',

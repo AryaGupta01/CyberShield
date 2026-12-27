@@ -75,7 +75,10 @@ export default function AlertsPage() {
         title="Sign in required"
         description="Sign in to triage security alerts."
         action={
-          <Link href="/login" className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white">
+          <Link
+            href="/login"
+            className="inline-flex h-[34px] items-center rounded-[6px] bg-[#2563EB] px-4 text-sm font-medium text-white"
+          >
             Sign in
           </Link>
         }
@@ -84,7 +87,12 @@ export default function AlertsPage() {
   }
 
   const columns: DataTableColumn<AlertRow>[] = [
-    { key: 'code', header: 'Alert ID', className: 'min-w-[96px] font-mono text-xs text-[#475569]', render: (r) => r.alertCode },
+    {
+      key: 'code',
+      header: 'Alert ID',
+      className: 'min-w-[96px] font-mono text-xs text-[#475569]',
+      render: (r) => r.alertCode,
+    },
     { key: 'title', header: 'Title', className: 'w-full font-medium', render: (r) => r.title },
     { key: 'severity', header: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
     { key: 'risk', header: 'Risk', className: 'font-mono text-xs', render: (r) => r.riskScore },
@@ -96,7 +104,11 @@ export default function AlertsPage() {
         can(PERMISSIONS.ALERTS_UPDATE) ? (
           <div className="flex items-center gap-1.5">
             {r.status === 'OPEN' ? (
-              <Button variant="outline" size="sm" onClick={() => updateMutation.mutate({ id: r.id, nextStatus: 'ACKNOWLEDGED' })}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => updateMutation.mutate({ id: r.id, nextStatus: 'ACKNOWLEDGED' })}
+              >
                 Ack
               </Button>
             ) : null}
@@ -106,7 +118,11 @@ export default function AlertsPage() {
               </Button>
             ) : null}
             {r.status !== 'FALSE_POSITIVE' && r.status !== 'CLOSED' ? (
-              <Button variant="ghost" size="sm" onClick={() => updateMutation.mutate({ id: r.id, nextStatus: 'FALSE_POSITIVE' })}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => updateMutation.mutate({ id: r.id, nextStatus: 'FALSE_POSITIVE' })}
+              >
                 FP
               </Button>
             ) : null}
@@ -135,7 +151,10 @@ export default function AlertsPage() {
             { value: 'CLOSED', label: 'Closed' },
             { value: 'FALSE_POSITIVE', label: 'False Positive' },
           ]}
-          onChange={(v) => { setStatus(v); setPage(1); }}
+          onChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
         />
         <FilterDropdown
           label="Severity"
@@ -146,7 +165,10 @@ export default function AlertsPage() {
             { value: 'MEDIUM', label: 'Medium' },
             { value: 'LOW', label: 'Low' },
           ]}
-          onChange={(v) => { setSeverity(v); setPage(1); }}
+          onChange={(v) => {
+            setSeverity(v);
+            setPage(1);
+          }}
         />
       </div>
       <DataTable

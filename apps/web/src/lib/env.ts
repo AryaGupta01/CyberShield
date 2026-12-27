@@ -4,4 +4,3 @@ export const webEnv = {
   appEnv: process.env.NEXT_PUBLIC_APP_ENV ?? 'development',
   isDev: (process.env.NEXT_PUBLIC_APP_ENV ?? process.env.NODE_ENV) !== 'production',
 } as const;
-

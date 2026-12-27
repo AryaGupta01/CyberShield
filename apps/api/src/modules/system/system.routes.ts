@@ -4,10 +4,7 @@ import type Redis from 'ioredis';
 import type { ApiEnv } from '@cybershield/config';
 import { isDatabaseHealthy } from '@cybershield/database';
 import type { MetricsRegistry } from '@cybershield/observability';
-import type {
-  FoundationVerificationJobPayload,
-  Queue,
-} from '@cybershield/queue';
+import type { FoundationVerificationJobPayload, Queue } from '@cybershield/queue';
 import { timingSafeEqualHex } from '@cybershield/security';
 import { asyncHandler } from '../../lib/async-handler';
 import { AppError } from '../../lib/errors';
@@ -158,4 +155,3 @@ export function createMetricsRouter(deps: Pick<SystemRouterDeps, 'env' | 'metric
 
   return router;
 }
-

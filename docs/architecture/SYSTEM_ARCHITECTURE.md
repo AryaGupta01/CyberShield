@@ -14,8 +14,8 @@ BullMQ Workers (apps/workers) ──► Idempotent consumers + Prometheus metric
 ```
 
 ## Deferred Scale-Stage Services
+
 - **OpenSearch** (optional Compose profile `opensearch`) for high-volume event search.
 - **MinIO / S3** (optional Compose profile `storage`) for immutable evidence archives.
 - **Prometheus / Grafana / OpenTelemetry Collector** (optional Compose profile `monitoring`).
 - **Kafka** (documented future option only when throughput justifies replacing BullMQ event transport).
-

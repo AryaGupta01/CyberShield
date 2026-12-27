@@ -54,7 +54,12 @@ export function createEventsRouter(
         const looksLikePartialIpOrToken = /^[\d.:a-fA-F-]+$/.test(trimmed) || trimmed.length < 3;
         if (looksLikePartialIpOrToken) {
           const regex = new RegExp(escapeRegex(trimmed), 'i');
-          filter.$or = [{ action: regex }, { message: regex }, { actorId: regex }, { sourceIp: regex }];
+          filter.$or = [
+            { action: regex },
+            { message: regex },
+            { actorId: regex },
+            { sourceIp: regex },
+          ];
         } else {
           filter.$text = { $search: trimmed };
         }

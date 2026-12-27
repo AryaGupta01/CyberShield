@@ -32,4 +32,3 @@ export function assertNoSensitiveFields(payload: unknown): void {
     }
   }
 }
-

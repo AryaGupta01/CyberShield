@@ -36,4 +36,3 @@ export function usePermissions() {
     can: (permission: Permission) => hasPermission(granted, permission),
   };
 }
-

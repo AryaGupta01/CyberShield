@@ -102,7 +102,10 @@ export function createEvidenceRouter(requireAuth: RequestHandler): Router {
     requirePermissions(PERMISSIONS.INCIDENTS_MANAGE),
     asyncHandler(async (req, res) => {
       const orgId = requireTenantObjectId(req.tenant!.organizationId);
-      const doc = await EvidenceModel.findOne({ _id: req.params.evidenceId, organizationId: orgId });
+      const doc = await EvidenceModel.findOne({
+        _id: req.params.evidenceId,
+        organizationId: orgId,
+      });
       if (!doc) throw AppError.notFound('Evidence record not found');
       doc.legalHold = !doc.legalHold;
       await doc.save();

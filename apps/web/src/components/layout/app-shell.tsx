@@ -84,7 +84,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               placeholder="Summarize current workspace security posture..."
               disabled={!accessToken}
             />
-            <Button type="submit" variant="primary" size="sm" loading={asking} disabled={!accessToken || !question.trim()}>
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              loading={asking}
+              disabled={!accessToken || !question.trim()}
+            >
               Run read-only query
             </Button>
           </form>

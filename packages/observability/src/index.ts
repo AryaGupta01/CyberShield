@@ -91,4 +91,3 @@ export function initializeTracingHook(config: TracingConfig): {
     shutdown: async () => undefined,
   };
 }
-

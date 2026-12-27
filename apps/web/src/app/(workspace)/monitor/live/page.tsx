@@ -75,11 +75,15 @@ export default function LiveEventsPage() {
   }, [accessToken, activeOrganization?.id]);
 
   function handlePing() {
-    socketRef.current?.emit('system:ping', { source: 'live-events-ui' }, (ack: { receivedAt?: string }) => {
-      if (ack?.receivedAt) {
-        setLastPong(ack.receivedAt);
-      }
-    });
+    socketRef.current?.emit(
+      'system:ping',
+      { source: 'live-events-ui' },
+      (ack: { receivedAt?: string }) => {
+        if (ack?.receivedAt) {
+          setLastPong(ack.receivedAt);
+        }
+      },
+    );
   }
 
   if (!accessToken || !activeOrganization) {
@@ -111,10 +115,25 @@ export default function LiveEventsPage() {
       render: (r) => new Date(r.eventTime).toISOString().replace('T', ' ').slice(0, 19),
     },
     { key: 'sev', header: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
-    { key: 'action', header: 'Action', className: 'font-mono text-xs font-medium', render: (r) => r.action },
+    {
+      key: 'action',
+      header: 'Action',
+      className: 'font-mono text-xs font-medium',
+      render: (r) => r.action,
+    },
     { key: 'cat', header: 'Category', render: (r) => <Badge>{r.category}</Badge> },
-    { key: 'ip', header: 'Source IP', className: 'font-mono text-xs text-[#475569]', render: (r) => r.sourceIp ?? '—' },
-    { key: 'msg', header: 'Message', className: 'max-w-xs truncate text-xs text-[#475569]', render: (r) => r.message || '—' },
+    {
+      key: 'ip',
+      header: 'Source IP',
+      className: 'font-mono text-xs text-[#475569]',
+      render: (r) => r.sourceIp ?? '—',
+    },
+    {
+      key: 'msg',
+      header: 'Message',
+      className: 'max-w-xs truncate text-xs text-[#475569]',
+      render: (r) => r.message || '—',
+    },
   ];
 
   return (
@@ -160,7 +179,9 @@ export default function LiveEventsPage() {
           ]}
           onChange={setSeverityFilter}
         />
-        <span className="text-xs text-[#64748B]">Showing {visibleEvents.length} buffered events (max 100)</span>
+        <span className="text-xs text-[#64748B]">
+          Showing {visibleEvents.length} buffered events (max 100)
+        </span>
       </div>
 
       <DataTable

@@ -105,9 +105,7 @@ export default function OnboardingPage() {
             <Select
               id="onb-region"
               value={dataRegion}
-              onChange={(e) =>
-                setDataRegion(e.target.value as 'us-east' | 'eu-west' | 'ap-south')
-              }
+              onChange={(e) => setDataRegion(e.target.value as 'us-east' | 'eu-west' | 'ap-south')}
             >
               <option value="us-east">US East</option>
               <option value="eu-west">EU West</option>

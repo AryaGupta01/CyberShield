@@ -36,10 +36,14 @@ import {
 } from '../index';
 
 loadDotEnv();
-const logger = createLogger({ name: 'cybershield-db-migrate', level: process.env.LOG_LEVEL ?? 'info' });
+const logger = createLogger({
+  name: 'cybershield-db-migrate',
+  level: process.env.LOG_LEVEL ?? 'info',
+});
 
 async function runMigrate(): Promise<void> {
-  const uri = process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/cybershield_dev?directConnection=true';
+  const uri =
+    process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017/cybershield_dev?directConnection=true';
   const dbName = process.env.MONGODB_DB_NAME ?? 'cybershield_dev';
 
   await connectDatabase({ uri, dbName });
@@ -128,4 +132,3 @@ runMigrate()
   .finally(async () => {
     await disconnectDatabase();
   });
-

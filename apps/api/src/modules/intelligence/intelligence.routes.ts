@@ -59,7 +59,12 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
       ]);
       sendSuccess(res, {
         ip,
-        iocs: iocs.map((i) => ({ id: i._id.toString(), value: i.value, confidence: i.confidence, source: i.source })),
+        iocs: iocs.map((i) => ({
+          id: i._id.toString(),
+          value: i.value,
+          confidence: i.confidence,
+          source: i.source,
+        })),
         alertsCount,
         eventsCount,
       });
@@ -82,7 +87,8 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
       const items = vulns
         .map((v) => {
           const asset = assetMap.get((v.assetHostname || '').toLowerCase());
-          const critBoost = asset?.criticality === 'CRITICAL' ? 2 : asset?.criticality === 'HIGH' ? 1 : 0;
+          const critBoost =
+            asset?.criticality === 'CRITICAL' ? 2 : asset?.criticality === 'HIGH' ? 1 : 0;
           return {
             id: v._id.toString(),
             cveId: v.cveId,
@@ -108,7 +114,10 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
     asyncHandler(async (req, res) => {
       const orgId = requireTenantObjectId(req.tenant!.organizationId);
       const alerts = await AlertModel.find({ organizationId: orgId })
-        .populate<{ linkedIncidentId: { incidentCode: string; title: string } | null }>('linkedIncidentId', 'incidentCode title')
+        .populate<{ linkedIncidentId: { incidentCode: string; title: string } | null }>(
+          'linkedIncidentId',
+          'incidentCode title',
+        )
         .sort({ lastSeenAt: -1 })
         .limit(50)
         .lean();
@@ -133,8 +142,19 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
     requirePermissions(PERMISSIONS.ORGANIZATION_READ),
     asyncHandler(async (req, res) => {
       const orgId = requireTenantObjectId(req.tenant!.organizationId);
-      const members = await MembershipModel.find({ organizationId: orgId, status: { $ne: 'REMOVED' } })
-        .populate<{ userId: { _id: { toString(): string }; email: string; fullName: string; status: string; mfaEnabled: boolean } }>('userId', 'email fullName status mfaEnabled')
+      const members = await MembershipModel.find({
+        organizationId: orgId,
+        status: { $ne: 'REMOVED' },
+      })
+        .populate<{
+          userId: {
+            _id: { toString(): string };
+            email: string;
+            fullName: string;
+            status: string;
+            mfaEnabled: boolean;
+          };
+        }>('userId', 'email fullName status mfaEnabled')
         .lean();
       sendSuccess(
         res,
@@ -158,7 +178,11 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
     requirePermissions(PERMISSIONS.LOGS_READ),
     asyncHandler(async (req, res) => {
       const orgId = requireTenantObjectId(req.tenant!.organizationId);
-      const topSources = await SecurityEventModel.aggregate<{ _id: string; count: number; lastSeen: Date }>([
+      const topSources = await SecurityEventModel.aggregate<{
+        _id: string;
+        count: number;
+        lastSeen: Date;
+      }>([
         { $match: { organizationId: orgId, sourceIp: { $nin: [null, ''] } } },
         { $group: { _id: '$sourceIp', count: { $sum: 1 }, lastSeen: { $max: '$eventTime' } } },
         { $sort: { count: -1 } },
@@ -188,11 +212,21 @@ export function createIntelligenceRouter(requireAuth: RequestHandler): Router {
 
       const [openAlerts, openIncidents, activeSources, eventsCount, criticalVulns] =
         await Promise.all([
-          AlertModel.countDocuments({ organizationId: orgId, status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] } }),
-          IncidentModel.countDocuments({ organizationId: orgId, status: { $nin: ['CLOSED', 'RECOVERED'] } }),
+          AlertModel.countDocuments({
+            organizationId: orgId,
+            status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] },
+          }),
+          IncidentModel.countDocuments({
+            organizationId: orgId,
+            status: { $nin: ['CLOSED', 'RECOVERED'] },
+          }),
           DataSourceModel.countDocuments({ organizationId: orgId, status: 'ACTIVE' }),
           SecurityEventModel.countDocuments({ organizationId: orgId }),
-          VulnerabilityModel.countDocuments({ organizationId: orgId, severity: 'CRITICAL', status: 'OPEN' }),
+          VulnerabilityModel.countDocuments({
+            organizationId: orgId,
+            severity: 'CRITICAL',
+            status: 'OPEN',
+          }),
         ]);
 
       const answer = `Grounded workspace snapshot (read-only): ${openAlerts} open alerts, ${openIncidents} open incidents, ${activeSources} active telemetry sources, ${eventsCount} stored events, and ${criticalVulns} critical open vulnerabilities.`;

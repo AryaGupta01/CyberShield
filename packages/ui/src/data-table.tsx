@@ -69,10 +69,7 @@ export function DataTable<T>({
 
   return (
     <div
-      className={cn(
-        'overflow-hidden rounded-[8px] border border-[#E2E8F0] bg-white',
-        className,
-      )}
+      className={cn('overflow-hidden rounded-[8px] border border-[#E2E8F0] bg-white', className)}
     >
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">

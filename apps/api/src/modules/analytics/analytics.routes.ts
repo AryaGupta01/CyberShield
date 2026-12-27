@@ -41,9 +41,7 @@ export function createAnalyticsRouter(requireAuth: RequestHandler): Router {
       const counts = hourly.map((h) => h.count);
       const mean = counts.length > 0 ? counts.reduce((a, b) => a + b, 0) / counts.length : 0;
       const variance =
-        counts.length > 0
-          ? counts.reduce((sum, c) => sum + (c - mean) ** 2, 0) / counts.length
-          : 0;
+        counts.length > 0 ? counts.reduce((sum, c) => sum + (c - mean) ** 2, 0) / counts.length : 0;
       const stdDev = Math.sqrt(variance);
 
       const buckets = hourly.map((h) => {
@@ -93,17 +91,29 @@ export function createAnalyticsRouter(requireAuth: RequestHandler): Router {
         totalEvents,
       ] = await Promise.all([
         IncidentModel.countDocuments({ organizationId: orgId }),
-        IncidentModel.countDocuments({ organizationId: orgId, status: { $in: ['CLOSED', 'RECOVERED'] } }),
-        AlertModel.countDocuments({ organizationId: orgId, status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] } }),
-        VulnerabilityModel.countDocuments({ organizationId: orgId, severity: 'CRITICAL', status: 'OPEN' }),
+        IncidentModel.countDocuments({
+          organizationId: orgId,
+          status: { $in: ['CLOSED', 'RECOVERED'] },
+        }),
+        AlertModel.countDocuments({
+          organizationId: orgId,
+          status: { $in: ['OPEN', 'ACKNOWLEDGED', 'INVESTIGATING'] },
+        }),
+        VulnerabilityModel.countDocuments({
+          organizationId: orgId,
+          severity: 'CRITICAL',
+          status: 'OPEN',
+        }),
         ComplianceControlModel.countDocuments({ organizationId: orgId }),
         ComplianceControlModel.countDocuments({ organizationId: orgId, status: 'IMPLEMENTED' }),
         DataSourceModel.countDocuments({ organizationId: orgId, status: 'ACTIVE' }),
         SecurityEventModel.countDocuments({ organizationId: orgId }),
       ]);
 
-      const closureRate = totalIncidents > 0 ? Math.round((closedIncidents / totalIncidents) * 100) : null;
-      const controlCoverage = totalControls > 0 ? Math.round((implementedControls / totalControls) * 100) : null;
+      const closureRate =
+        totalIncidents > 0 ? Math.round((closedIncidents / totalIncidents) * 100) : null;
+      const controlCoverage =
+        totalControls > 0 ? Math.round((implementedControls / totalControls) * 100) : null;
 
       sendSuccess(res, {
         metrics: {

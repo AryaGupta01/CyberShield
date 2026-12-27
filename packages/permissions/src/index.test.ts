@@ -45,4 +45,3 @@ describe('permissions', () => {
     expect(hasPermission(perms, PERMISSIONS.MEMBERS_MANAGE)).toBe(false);
   });
 });
-

@@ -25,11 +25,17 @@ export class AppError extends Error {
     return new AppError({ statusCode: 400, code: 'VALIDATION_ERROR', message, details });
   }
 
-  static unauthorized(message = 'Authentication required', code: ApiErrorCode = 'UNAUTHORIZED'): AppError {
+  static unauthorized(
+    message = 'Authentication required',
+    code: ApiErrorCode = 'UNAUTHORIZED',
+  ): AppError {
     return new AppError({ statusCode: 401, code, message });
   }
 
-  static forbidden(message = 'Insufficient permissions', code: ApiErrorCode = 'FORBIDDEN'): AppError {
+  static forbidden(
+    message = 'Insufficient permissions',
+    code: ApiErrorCode = 'FORBIDDEN',
+  ): AppError {
     return new AppError({ statusCode: 403, code, message });
   }
 
@@ -49,4 +55,3 @@ export class AppError extends Error {
     return new AppError({ statusCode: 503, code: 'SERVICE_UNAVAILABLE', message });
   }
 }
-

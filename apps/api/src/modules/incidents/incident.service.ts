@@ -64,11 +64,7 @@ export async function listIncidents(organizationId: string, query: IncidentQuery
   const skip = (query.page - 1) * query.limit;
 
   const [items, total, openCount] = await Promise.all([
-    IncidentModel.find(filter)
-      .sort({ updatedAt: sortDir })
-      .skip(skip)
-      .limit(query.limit)
-      .lean(),
+    IncidentModel.find(filter).sort({ updatedAt: sortDir }).skip(skip).limit(query.limit).lean(),
     IncidentModel.countDocuments(filter),
     IncidentModel.countDocuments({
       organizationId: orgObjectId,

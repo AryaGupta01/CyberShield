@@ -46,7 +46,9 @@ export default function SystemHealthPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
             <div className="text-xs text-[#64748B]">API Status</div>
-            <div className="mt-2"><StatusBadge status={healthQuery.data.data.status} /></div>
+            <div className="mt-2">
+              <StatusBadge status={healthQuery.data.data.status} />
+            </div>
           </div>
           <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-4">
             <div className="text-xs text-[#64748B]">Version</div>
