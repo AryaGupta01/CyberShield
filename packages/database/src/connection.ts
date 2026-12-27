@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 export interface ConnectDatabaseOptions {
   uri: string;
   dbName?: string;
+  maxPoolSize?: number;
+  minPoolSize?: number;
 }
 
 export async function connectDatabase(options: ConnectDatabaseOptions): Promise<typeof mongoose> {
@@ -10,14 +12,17 @@ export async function connectDatabase(options: ConnectDatabaseOptions): Promise<
     return mongoose;
   }
 
+  const isSrvUri = options.uri.startsWith('mongodb+srv://');
   mongoose.set('strictQuery', true);
   return mongoose.connect(options.uri, {
     dbName: options.dbName,
     autoIndex: process.env.NODE_ENV !== 'production',
-    maxPoolSize: 20,
-    minPoolSize: 2,
-    serverSelectionTimeoutMS: 5000,
+    maxPoolSize: options.maxPoolSize ?? 20,
+    minPoolSize: options.minPoolSize ?? 2,
+    serverSelectionTimeoutMS: isSrvUri ? 10000 : 5000,
     socketTimeoutMS: 45000,
+    retryWrites: true,
+    ...(isSrvUri ? { tls: true } : {}),
   });
 }
 

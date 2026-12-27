@@ -22,7 +22,12 @@ async function bootstrap(): Promise<void> {
   });
   const metrics = createMetricsRegistry('cybershield-workers');
 
-  await connectDatabase({ uri: env.MONGODB_URI, dbName: env.MONGODB_DB_NAME });
+  await connectDatabase({
+    uri: env.MONGODB_URI,
+    dbName: env.MONGODB_DB_NAME,
+    maxPoolSize: env.MONGODB_MAX_POOL_SIZE,
+    minPoolSize: env.MONGODB_MIN_POOL_SIZE,
+  });
   logger.info({ dbName: env.MONGODB_DB_NAME }, 'Worker connected to MongoDB');
 
   const connection = createBullConnectionOptions(env.REDIS_URL);

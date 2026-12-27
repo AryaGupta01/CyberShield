@@ -49,8 +49,15 @@ export function createEventsRouter(
       if (query.category) filter.category = query.category;
       if (query.sourceId) filter.sourceId = query.sourceId;
       if (query.search) {
-        const regex = new RegExp(escapeRegex(query.search), 'i');
-        filter.$or = [{ action: regex }, { message: regex }, { actorId: regex }, { sourceIp: regex }];
+        const trimmed = query.search.trim();
+        // Use MongoDB tenant-scoped indexed search fallback (IP substrings use anchored-safe regex)
+        const looksLikePartialIpOrToken = /^[\d.:a-fA-F-]+$/.test(trimmed) || trimmed.length < 3;
+        if (looksLikePartialIpOrToken) {
+          const regex = new RegExp(escapeRegex(trimmed), 'i');
+          filter.$or = [{ action: regex }, { message: regex }, { actorId: regex }, { sourceIp: regex }];
+        } else {
+          filter.$text = { $search: trimmed };
+        }
       }
 
       const skip = (query.page - 1) * query.limit;
@@ -63,6 +70,7 @@ export function createEventsRouter(
         SecurityEventModel.countDocuments(filter),
       ]);
 
+      res.setHeader('X-Search-Backend', 'mongodb-indexed');
       sendSuccess(
         res,
         rows.map((e) => ({

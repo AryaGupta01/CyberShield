@@ -632,6 +632,10 @@ const securityEventSchema = new Schema<ISecurityEvent>(
 securityEventSchema.index({ organizationId: 1, sourceId: 1, eventId: 1 }, { unique: true });
 securityEventSchema.index({ organizationId: 1, eventTime: -1 });
 securityEventSchema.index({ organizationId: 1, severity: 1, eventTime: -1 });
+securityEventSchema.index(
+  { organizationId: 1, action: 'text', message: 'text', actorId: 'text', sourceIp: 'text' },
+  { name: 'security_event_tenant_text_search' },
+);
 
 // --- 17. Alert (ALT-01) ---
 export interface IAlert extends Document {

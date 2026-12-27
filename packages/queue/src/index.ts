@@ -1,6 +1,7 @@
-import { JobsOptions, Queue, type ConnectionOptions } from 'bullmq';
+import { JobsOptions, Queue, Worker, type ConnectionOptions } from 'bullmq';
 import Redis from 'ioredis';
 
+export { Worker };
 export type { Queue, ConnectionOptions, JobsOptions };
 
 /**
@@ -55,11 +56,19 @@ export const DEFAULT_JOB_OPTIONS: JobsOptions = {
 };
 
 export function createRedisClient(redisUrl: string, keyPrefix?: string): Redis {
+  const useTls = redisUrl.startsWith('rediss://');
   return new Redis(redisUrl, {
     keyPrefix,
     maxRetriesPerRequest: null,
-    enableReadyCheck: true,
+    // Disable ready check on TLS cloud Redis (e.g. Upstash) to avoid unnecessary INFO commands
+    enableReadyCheck: !useTls,
+    connectTimeout: 10000,
     lazyConnect: true,
+    ...(useTls ? { tls: {} } : {}),
+    retryStrategy(times) {
+      if (times > 10) return null;
+      return Math.min(times * 500, 5000);
+    },
   });
 }
 
@@ -72,6 +81,8 @@ export function createBullConnectionOptions(redisUrl: string): ConnectionOptions
     password: parsed.password ? decodeURIComponent(parsed.password) : undefined,
     username: parsed.username ? decodeURIComponent(parsed.username) : undefined,
     db: parsed.pathname && parsed.pathname.length > 1 ? Number(parsed.pathname.slice(1)) : 0,
+    enableReadyCheck: !useTls,
+    connectTimeout: 10000,
     ...(useTls ? { tls: {} } : {}),
     maxRetriesPerRequest: null,
   };

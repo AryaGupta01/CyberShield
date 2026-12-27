@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Enterprise Security Intelligence Platform</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #007a2f;
+      --brand-dark: #005a22;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--brand); }
+    .tagline { color: var(--muted); font-size: 14px; margin-left: auto; }
+    main { padding: 40px 24px; }
+    h1 { font-size: 32px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;gap:12px;">
+      <div class="brand">CyberShield</div>
+      <div class="tagline">Collect. Detect. Investigate. Protect.</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="badge">Public Documentation</span>
+    <h1>Multi-Tenant Enterprise Security Intelligence Platform</h1>
+    <p style="color:var(--muted);max-width:720px;">
+      CyberShield unifies SIEM, SOAR, Detection Engineering, Incident Management, Digital Forensics,
+      Exposure Management, and Compliance Governance into a single modular-monolith platform with strict tenant isolation.
+    </p>
+
+    <h2>Core Modules</h2>
+    <div class="grid">
+      <div class="card"><h3>SIEM &amp; Log Explorer</h3><p>Authenticated source ingestion, real-time Socket.io tail, and tenant-scoped indexed search.</p></div>
+      <div class="card"><h3>Detection Engine &amp; Replay Lab</h3><p>Deterministic rule matching against live events plus safe zero-side-effect historical replay.</p></div>
+      <div class="card"><h3>Alerts &amp; Incidents</h3><p>Alert triage, escalation workflows, SLA tracking, and Incident Time Machine snapshots.</p></div>
+      <div class="card"><h3>SOAR &amp; Approvals</h3><p>Playbooks default to DRY_RUN simulation with explicit human approval gates for high-impact actions.</p></div>
+      <div class="card"><h3>Forensics &amp; Governance</h3><p>Server-side SHA-256 evidence hashing, legal hold controls, compliance mappings, and audit logs.</p></div>
+      <div class="card"><h3>Read-Only AI Copilot</h3><p>Grounded tenant-scoped investigation assistant using verified snapshot queries with zero autonomous writes.</p></div>
+    </div>
+
+    <h2>Public Architecture Overview</h2>
+    <pre>Browser (HTTPS)
+  → Vercel (Next.js App Router, Same-Origin /api/v1 Proxy)
+    → Render (Express Modular Monolith + Optional Inline BullMQ Worker)
+      → MongoDB Atlas M0 (TLS, Tenant-Scoped Compound & Text Indexes)
+      → Upstash Redis (TLS rediss://, Queues & Idempotency)</pre>
+
+    <h2>Quick Start (Local Development)</h2>
+    <pre>git clone https://github.com/AryaGupta01/CyberShield.git
+cd CyberShield
+cp .env.example .env
+pnpm install
+pnpm db:migrate
+pnpm dev</pre>
+
+    <h2>API Overview</h2>
+    <p>All REST endpoints are versioned under <code>/api/v1</code> with standard Zod-validated envelopes. Infrastructure endpoints:</p>
+    <ul>
+      <li><code>GET /health/live</code> — Process liveness check</li>
+      <li><code>GET /health/ready</code> — Core database and Redis readiness check</li>
+      <li><code>GET /api/v1/system/version</code> — API version, deployment profile, and non-secret feature flags</li>
+    </ul>
+
+    <h2>Security Notice</h2>
+    <p style="color:var(--muted);">
+      This public site contains overview documentation only. Internal runbooks, environment secrets, and tenant data are never published here.
+      Authentication tokens are stored in memory only (HttpOnly refresh cookies with rotation and CSRF double-submit verification).
+    </p>
+  </main>
+
+  <footer>
+    CyberShield • Repository: <a href="https://github.com/AryaGupta01/CyberShield">AryaGupta01/CyberShield</a>
+  </footer>
+</body>
+</html>

@@ -51,10 +51,16 @@ export function createHealthRouter(deps: Pick<SystemRouterDeps, 'env' | 'redis'>
         data: {
           status: overallOk ? 'ok' : 'degraded',
           version: deps.env.APP_VERSION,
+          profile: deps.env.DEPLOYMENT_PROFILE,
           uptimeSeconds: Math.round(process.uptime()),
           checks: {
             database: dbOk ? 'ok' : 'down',
             redis: redisOk ? 'ok' : 'down',
+            opensearch: deps.env.FEATURE_OPENSEARCH_ENABLED ? 'enabled' : 'disabled',
+            objectStorage: deps.env.FEATURE_OBJECT_STORAGE_ENABLED ? 'enabled' : 'disabled',
+            email: deps.env.FEATURE_EMAIL_ENABLED ? 'enabled' : 'disabled',
+            backgroundWorkers: deps.env.FEATURE_BACKGROUND_WORKERS_ENABLED ? 'enabled' : 'disabled',
+            ai: deps.env.FEATURE_AI_ENABLED ? 'enabled' : 'disabled',
           },
         },
         meta: {
@@ -75,7 +81,17 @@ export function createSystemRouter(deps: SystemRouterDeps): Router {
       name: deps.env.APP_NAME,
       version: deps.env.APP_VERSION,
       environment: deps.env.NODE_ENV,
+      deploymentProfile: deps.env.DEPLOYMENT_PROFILE,
       apiVersion: 'v1',
+      features: {
+        registration: deps.env.FEATURE_REGISTRATION_ENABLED,
+        realtimeEvents: deps.env.FEATURE_REALTIME_EVENTS,
+        opensearch: deps.env.FEATURE_OPENSEARCH_ENABLED,
+        objectStorage: deps.env.FEATURE_OBJECT_STORAGE_ENABLED,
+        email: deps.env.FEATURE_EMAIL_ENABLED,
+        backgroundWorkers: deps.env.FEATURE_BACKGROUND_WORKERS_ENABLED,
+        ai: deps.env.FEATURE_AI_ENABLED,
+      },
     });
   });
 

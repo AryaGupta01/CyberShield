@@ -11,6 +11,7 @@ import {
   type FoundationVerificationJobPayload,
 } from '@cybershield/queue';
 import { createApp } from './app';
+import { startInlineWorker } from './lib/inline-worker';
 import { attachSocketGateway } from './realtime/socket';
 
 async function bootstrap(): Promise<void> {
@@ -28,9 +29,21 @@ async function bootstrap(): Promise<void> {
     otlpEndpoint: env.OTEL_EXPORTER_OTLP_ENDPOINT,
   });
 
-  // Connect MongoDB
-  await connectDatabase({ uri: env.MONGODB_URI, dbName: env.MONGODB_DB_NAME });
-  logger.info({ dbName: env.MONGODB_DB_NAME }, 'Connected to MongoDB');
+  // Connect MongoDB (auto-TLS for mongodb+srv:// Atlas URIs)
+  await connectDatabase({
+    uri: env.MONGODB_URI,
+    dbName: env.MONGODB_DB_NAME,
+    maxPoolSize: env.MONGODB_MAX_POOL_SIZE,
+    minPoolSize: env.MONGODB_MIN_POOL_SIZE,
+  });
+  logger.info(
+    {
+      dbName: env.MONGODB_DB_NAME,
+      profile: env.DEPLOYMENT_PROFILE,
+      maxPoolSize: env.MONGODB_MAX_POOL_SIZE,
+    },
+    'Connected to MongoDB',
+  );
 
   // Connect Redis & BullMQ producer
   const redis = createRedisClient(env.REDIS_URL, env.REDIS_KEY_PREFIX);
@@ -50,6 +63,11 @@ async function bootstrap(): Promise<void> {
     bullConnection,
   );
 
+  // Free-cloud combined runtime: run lightweight worker inside API process when opted in
+  const inlineWorker = env.FEATURE_BACKGROUND_WORKERS_ENABLED
+    ? startInlineWorker(env, logger, metrics)
+    : null;
+
   let io: ReturnType<typeof attachSocketGateway> | null = null;
   const emitToOrg = (organizationId: string, event: string, payload: unknown) => {
     io?.to(`org:${organizationId}`).emit(event, payload);
@@ -63,7 +81,7 @@ async function bootstrap(): Promise<void> {
   const listenPort = Number(process.env.PORT) || env.API_PORT;
   httpServer.listen(listenPort, env.API_HOST, () => {
     logger.info(
-      { host: env.API_HOST, port: listenPort, env: env.NODE_ENV },
+      { host: env.API_HOST, port: listenPort, env: env.NODE_ENV, profile: env.DEPLOYMENT_PROFILE },
       'CyberShield API server listening',
     );
   });
@@ -77,6 +95,9 @@ async function bootstrap(): Promise<void> {
     httpServer.close(async () => {
       try {
         io?.close();
+        if (inlineWorker) {
+          await inlineWorker.close();
+        }
         await verificationQueue.close();
         await redis.quit().catch(() => redis.disconnect());
         await disconnectDatabase();
