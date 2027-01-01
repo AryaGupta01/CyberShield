@@ -4,6 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Badge, Button, ErrorState, FormField, Input } from '@cybershield/ui';
 import { AccountAccessShell } from '@/components/layout/account-access-shell';
+import { webEnv } from '@/lib/env';
 import { apiClient } from '@/services/api';
 
 /**
@@ -51,7 +52,10 @@ export default function ForgotPasswordPage() {
             </Badge>
             <p className="text-xs text-[#166534]">
               If an account matches <strong>{email}</strong>, password reset instructions have been
-              sent (check Mailpit on port 8025 locally).
+              sent
+              {webEnv.isDev
+                ? ' (check Mailpit on port 8025 locally).'
+                : '. Check your inbox and spam folder.'}
             </p>
           </div>
         ) : (
